@@ -1,4 +1,5 @@
 {
+  "session": "3.5",
   "seed": 42,
   "device": "cuda",
   "n_outfield_engagements": 63515,
@@ -8,8 +9,6 @@
     "val": 9349,
     "test": 9056
   },
-  "n_base_features": 23,
-  "n_full_features": 34,
   "propensity": {
     "test_roc_auc": 0.6858354164395807,
     "test_brier": 0.15238603360154426,
@@ -21,7 +20,9 @@
   "commit_success": {
     "test_roc_auc": 0.6033416452375386,
     "test_brier": 0.2153536081314087,
-    "n_test_commits": 1867
+    "n_test_commits": 1867,
+    "mean_ev_win_test": -0.013816926628351212,
+    "mean_ev_lost_test": 0.006112255621701479
   },
   "models_test": {
     "trivial_mean": {
@@ -56,111 +57,138 @@
       "r2": 0.017485618591308594,
       "pearson_r": 0.1329210102558136
     },
-    "model_e_gat_360": {
-      "overall_rmse": 0.0417769816999544,
-      "overall_mae": 0.013933583162724972,
-      "commit_rmse": 0.05660910181350239,
-      "hold_rmse": 0.036964028339690286,
-      "r2": -0.0051195621490478516,
-      "pearson_r": 0.04651617258787155
+    "model_e_gat_mse_360": {
+      "overall_rmse": 0.0412999231401251,
+      "overall_mae": 0.015462211333215237,
+      "commit_rmse": 0.05533602956605044,
+      "hold_rmse": 0.03678893093645376,
+      "r2": 0.017704665660858154,
+      "pearson_r": 0.13694167137145996
+    },
+    "model_f_hybrid_gat_xgb": {
+      "overall_rmse": 0.0412443021994315,
+      "overall_mae": 0.014636331237852573,
+      "commit_rmse": 0.05588631013888974,
+      "hold_rmse": 0.03649311113474928,
+      "r2": 0.020348727703094482,
+      "pearson_r": 0.1450909823179245
+    },
+    "decomposed_commit_xgb_hold": {
+      "overall_rmse": 0.041202280809931636,
+      "overall_mae": 0.014583262614905834,
+      "commit_rmse": 0.05568384563518863,
+      "hold_rmse": 0.03651368761993257,
+      "r2": 0.022343933582305908,
+      "pearson_r": 0.15128156542778015
     }
   },
-  "ablation_xgb_full_vs_nocover": {
-    "rmse_improvement": 7.025137139736459e-05,
-    "r2_improvement": 0.0033389925956726074
+  "ablation_deltas": {
+    "xgb_full_vs_nocover_rmse_gain": 7.025137139736459e-05,
+    "hybrid_vs_xgb_full_rmse_gain": -1.452331727215539e-05,
+    "gat_mse_vs_trivial_rmse_gain": 0.0003598070795159808
   },
-  "gat_training": {
+  "gat_mse_training": {
     "device": "cuda",
-    "best_epoch": 15,
-    "best_val_huber_loss": 0.036080392104063407,
-    "train_seconds": 175.51,
-    "test_presser_to_cover_attn_mean": 0.06395113468170166,
-    "test_presser_to_cover_attn_max_avg": 0.07866623997688293
+    "loss_fn": "Masked IPW-weighted MSELoss (target_scale=10.0, clip_grad_norm=1.0)",
+    "best_epoch": 11,
+    "best_val_mse_scaled": 0.22072364520434964,
+    "train_seconds": 216.81,
+    "checkpoint": "models/gat_mse_commit_contain.pt",
+    "pca_8d_explained_variance": 0.9989497661590576
   },
-  "best_primary_model": "xgb_full",
-  "best_tabular_oof_model": "xgb",
+  "calibration": {
+    "best_primary_model": "decomp_commit_xgb",
+    "tau_val_p80": 0.005742358509451151,
+    "tau_val_mean": 0.0035236349795013666,
+    "tau_decomp_val_p80": 0.005742358509451151,
+    "tau_decomp_val_mean": 0.0035236349795013666,
+    "test_empirical_commit_rate": 0.20616166077738515,
+    "test_calibrated_opt_commit_rate_p80": 0.21411219081272084,
+    "test_calibrated_opt_commit_rate_mean": 0.321113074204947,
+    "test_alignment_rate_p80": 0.6791077738515902
+  },
   "tactical_sanity_test": {
     "by_role": {
       "CB": {
         "n": 1293,
         "actual_commit_rate": 0.25212683681361175,
-        "optimal_commit_rate": 0.934261407579273,
-        "alignment_rate": 0.29311678267594743,
-        "mean_advantage_commit": 0.0057920608669519424
+        "calibrated_opt_commit_rate": 0.38979118329466356,
+        "alignment_rate": 0.5421500386697602,
+        "mean_calibrated_adv": 0.0014856628840789199
       },
       "FB/WB": {
         "n": 1532,
         "actual_commit_rate": 0.25522193211488253,
-        "optimal_commit_rate": 0.9392950391644909,
-        "alignment_rate": 0.2963446475195822,
-        "mean_advantage_commit": 0.0035937984939664602
+        "calibrated_opt_commit_rate": 0.23759791122715404,
+        "alignment_rate": 0.6442558746736292,
+        "mean_calibrated_adv": -0.0020152812357991934
       },
       "CDM": {
         "n": 1766,
         "actual_commit_rate": 0.2582106455266138,
-        "optimal_commit_rate": 0.9688561721404304,
-        "alignment_rate": 0.2768969422423556,
-        "mean_advantage_commit": 0.003556420560926199
+        "calibrated_opt_commit_rate": 0.2480181200453001,
+        "alignment_rate": 0.6149490373725934,
+        "mean_calibrated_adv": -0.0019206709694117308
       },
       "CM/AM": {
         "n": 2018,
         "actual_commit_rate": 0.18186323092170467,
-        "optimal_commit_rate": 0.979187314172448,
-        "alignment_rate": 0.19474727452923687,
-        "mean_advantage_commit": 0.0029075839556753635
+        "calibrated_opt_commit_rate": 0.16897918731417244,
+        "alignment_rate": 0.7155599603567889,
+        "mean_calibrated_adv": -0.0030066347680985928
       },
       "ATT": {
         "n": 2447,
         "actual_commit_rate": 0.13363302002451982,
-        "optimal_commit_rate": 0.9836534532080098,
-        "alignment_rate": 0.14507560277891296,
-        "mean_advantage_commit": 0.0027039458509534597
+        "calibrated_opt_commit_rate": 0.1193297915815284,
+        "alignment_rate": 0.7895382100531263,
+        "mean_calibrated_adv": -0.0036962658632546663
       }
     },
     "by_cover": {
       "0": {
         "n": 652,
         "actual_commit_rate": 0.2469325153374233,
-        "optimal_commit_rate": 0.9524539877300614,
-        "alignment_rate": 0.26993865030674846,
-        "mean_advantage_commit": 0.003403745125979185
+        "calibrated_opt_commit_rate": 0.16257668711656442,
+        "alignment_rate": 0.6825153374233128,
+        "mean_calibrated_adv": -0.0034714743960648775
       },
       "1": {
         "n": 1591,
         "actual_commit_rate": 0.2350722815839095,
-        "optimal_commit_rate": 0.9578881206788183,
-        "alignment_rate": 0.2608422375864236,
-        "mean_advantage_commit": 0.004182026721537113
+        "calibrated_opt_commit_rate": 0.17473287240729102,
+        "alignment_rate": 0.6932746700188561,
+        "mean_calibrated_adv": -0.002207678509876132
       },
       "2+": {
         "n": 6813,
         "actual_commit_rate": 0.1955085865257596,
-        "optimal_commit_rate": 0.9681491266696022,
-        "alignment_rate": 0.2170849845882871,
-        "mean_advantage_commit": 0.0033592667896300554
+        "calibrated_opt_commit_rate": 0.22824012916483194,
+        "alignment_rate": 0.6754733597534126,
+        "mean_calibrated_adv": -0.0020394374150782824
       }
     },
     "by_zone": {
       "central": {
         "n": 1791,
         "actual_commit_rate": 0.17755443886097153,
-        "optimal_commit_rate": 0.9486320491345617,
-        "alignment_rate": 0.21328866554997208,
-        "mean_advantage_commit": 0.0038829168770462275
+        "calibrated_opt_commit_rate": 0.2869905080960357,
+        "alignment_rate": 0.6527079843662759,
+        "mean_calibrated_adv": -0.0010836805449798703
       },
       "half_space": {
         "n": 2663,
         "actual_commit_rate": 0.19564401051445737,
-        "optimal_commit_rate": 0.978971085242208,
-        "alignment_rate": 0.2084115659031168,
-        "mean_advantage_commit": 0.004709363915026188
+        "calibrated_opt_commit_rate": 0.29402929027412694,
+        "alignment_rate": 0.6447615471273,
+        "mean_calibrated_adv": -0.0008152334485203028
       },
       "wide": {
         "n": 4602,
         "actual_commit_rate": 0.22338113863537593,
-        "optimal_commit_rate": 0.9637114298131247,
-        "alignment_rate": 0.2461973055193394,
-        "mean_advantage_commit": 0.0026649702340364456
+        "calibrated_opt_commit_rate": 0.1395045632333768,
+        "alignment_rate": 0.7092568448500652,
+        "mean_calibrated_adv": -0.0033808487933129072
       }
     }
   },
@@ -168,5 +196,5 @@
     "total_outfield_players_ge30": 812,
     "defenders_cb_fb_cdm_ge30": 421
   },
-  "runtime_seconds": 197.15
+  "runtime_seconds": 256.23
 }

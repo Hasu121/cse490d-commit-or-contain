@@ -1,0 +1,11 @@
+data/raw/
+data/processed/*.parquet
+data/processed/*.pt
+models/*.pt
+models/*.pkl
+models/*.json
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

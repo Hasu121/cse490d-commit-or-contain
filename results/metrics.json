@@ -1,0 +1,172 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "n_outfield_engagements": 63515,
+  "n_excluded_gk_other": 35,
+  "split_counts": {
+    "train": 45110,
+    "val": 9349,
+    "test": 9056
+  },
+  "n_base_features": 23,
+  "n_full_features": 34,
+  "propensity": {
+    "test_roc_auc": 0.6858354164395807,
+    "test_brier": 0.15238603360154426,
+    "train_commit_rate": 0.19472400798049214,
+    "ipw_min": 0.2371818572282791,
+    "ipw_mean": 0.9606266617774963,
+    "ipw_max": 3.8944802284240723
+  },
+  "commit_success": {
+    "test_roc_auc": 0.6033416452375386,
+    "test_brier": 0.2153536081314087,
+    "n_test_commits": 1867
+  },
+  "models_test": {
+    "trivial_mean": {
+      "overall_rmse": 0.04165973021964108,
+      "overall_mae": 0.014711244963109493,
+      "commit_rmse": 0.05603517664646058,
+      "hold_rmse": 0.037024383403743345,
+      "r2": 0.0005145072937011719,
+      "pearson_r": 0.0277587678283453
+    },
+    "model_c_xgb_nocover": {
+      "overall_rmse": 0.04130003025355671,
+      "overall_mae": 0.014648660086095333,
+      "commit_rmse": 0.05591882163412329,
+      "hold_rmse": 0.036559509311428165,
+      "r2": 0.01769953966140747,
+      "pearson_r": 0.1344641149044037
+    },
+    "model_a_xgb_full": {
+      "overall_rmse": 0.04122977888215935,
+      "overall_mae": 0.014622019603848457,
+      "commit_rmse": 0.055782484941142435,
+      "hold_rmse": 0.03651368761993257,
+      "r2": 0.021038532257080078,
+      "pearson_r": 0.14671190083026886
+    },
+    "model_b_lgbm_full": {
+      "overall_rmse": 0.04130452876685523,
+      "overall_mae": 0.014648081734776497,
+      "commit_rmse": 0.05573514532316727,
+      "hold_rmse": 0.03663866734053482,
+      "r2": 0.017485618591308594,
+      "pearson_r": 0.1329210102558136
+    },
+    "model_e_gat_360": {
+      "overall_rmse": 0.0417769816999544,
+      "overall_mae": 0.013933583162724972,
+      "commit_rmse": 0.05660910181350239,
+      "hold_rmse": 0.036964028339690286,
+      "r2": -0.0051195621490478516,
+      "pearson_r": 0.04651617258787155
+    }
+  },
+  "ablation_xgb_full_vs_nocover": {
+    "rmse_improvement": 7.025137139736459e-05,
+    "r2_improvement": 0.0033389925956726074
+  },
+  "gat_training": {
+    "device": "cuda",
+    "best_epoch": 15,
+    "best_val_huber_loss": 0.036080392104063407,
+    "train_seconds": 175.51,
+    "test_presser_to_cover_attn_mean": 0.06395113468170166,
+    "test_presser_to_cover_attn_max_avg": 0.07866623997688293
+  },
+  "best_primary_model": "xgb_full",
+  "best_tabular_oof_model": "xgb",
+  "tactical_sanity_test": {
+    "by_role": {
+      "CB": {
+        "n": 1293,
+        "actual_commit_rate": 0.25212683681361175,
+        "optimal_commit_rate": 0.934261407579273,
+        "alignment_rate": 0.29311678267594743,
+        "mean_advantage_commit": 0.0057920608669519424
+      },
+      "FB/WB": {
+        "n": 1532,
+        "actual_commit_rate": 0.25522193211488253,
+        "optimal_commit_rate": 0.9392950391644909,
+        "alignment_rate": 0.2963446475195822,
+        "mean_advantage_commit": 0.0035937984939664602
+      },
+      "CDM": {
+        "n": 1766,
+        "actual_commit_rate": 0.2582106455266138,
+        "optimal_commit_rate": 0.9688561721404304,
+        "alignment_rate": 0.2768969422423556,
+        "mean_advantage_commit": 0.003556420560926199
+      },
+      "CM/AM": {
+        "n": 2018,
+        "actual_commit_rate": 0.18186323092170467,
+        "optimal_commit_rate": 0.979187314172448,
+        "alignment_rate": 0.19474727452923687,
+        "mean_advantage_commit": 0.0029075839556753635
+      },
+      "ATT": {
+        "n": 2447,
+        "actual_commit_rate": 0.13363302002451982,
+        "optimal_commit_rate": 0.9836534532080098,
+        "alignment_rate": 0.14507560277891296,
+        "mean_advantage_commit": 0.0027039458509534597
+      }
+    },
+    "by_cover": {
+      "0": {
+        "n": 652,
+        "actual_commit_rate": 0.2469325153374233,
+        "optimal_commit_rate": 0.9524539877300614,
+        "alignment_rate": 0.26993865030674846,
+        "mean_advantage_commit": 0.003403745125979185
+      },
+      "1": {
+        "n": 1591,
+        "actual_commit_rate": 0.2350722815839095,
+        "optimal_commit_rate": 0.9578881206788183,
+        "alignment_rate": 0.2608422375864236,
+        "mean_advantage_commit": 0.004182026721537113
+      },
+      "2+": {
+        "n": 6813,
+        "actual_commit_rate": 0.1955085865257596,
+        "optimal_commit_rate": 0.9681491266696022,
+        "alignment_rate": 0.2170849845882871,
+        "mean_advantage_commit": 0.0033592667896300554
+      }
+    },
+    "by_zone": {
+      "central": {
+        "n": 1791,
+        "actual_commit_rate": 0.17755443886097153,
+        "optimal_commit_rate": 0.9486320491345617,
+        "alignment_rate": 0.21328866554997208,
+        "mean_advantage_commit": 0.0038829168770462275
+      },
+      "half_space": {
+        "n": 2663,
+        "actual_commit_rate": 0.19564401051445737,
+        "optimal_commit_rate": 0.978971085242208,
+        "alignment_rate": 0.2084115659031168,
+        "mean_advantage_commit": 0.004709363915026188
+      },
+      "wide": {
+        "n": 4602,
+        "actual_commit_rate": 0.22338113863537593,
+        "optimal_commit_rate": 0.9637114298131247,
+        "alignment_rate": 0.2461973055193394,
+        "mean_advantage_commit": 0.0026649702340364456
+      }
+    }
+  },
+  "leaderboard_counts": {
+    "total_outfield_players_ge30": 812,
+    "defenders_cb_fb_cdm_ge30": 421
+  },
+  "runtime_seconds": 197.15
+}

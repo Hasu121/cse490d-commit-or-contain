@@ -1,0 +1,14 @@
+{
+  "n_train_matches": 161,
+  "n_passes": 151674,
+  "n_carries": 133510,
+  "n_shots": 3820,
+  "iterations": 46,
+  "final_max_diff": 9.6e-06,
+  "min_xt": 0.0012225282750638318,
+  "max_xt": 0.2460227647167709,
+  "own_box_xt_10_40": 0.00431757296259379,
+  "midfield_xt_60_40": 0.01144881259351903,
+  "attacking_corner_xt_116_4": 0.01717760765668303,
+  "penalty_spot_xt_108_40": 0.12071396083920125
+}

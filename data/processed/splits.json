@@ -1,0 +1,1853 @@
+{
+  "seed": 42,
+  "train": [
+    3788741,
+    3788743,
+    3788745,
+    3788747,
+    3788748,
+    3788749,
+    3788750,
+    3788751,
+    3788752,
+    3788753,
+    3788755,
+    3788756,
+    3788759,
+    3788760,
+    3788761,
+    3788762,
+    3788763,
+    3788764,
+    3788765,
+    3788767,
+    3788768,
+    3788770,
+    3788771,
+    3788772,
+    3788773,
+    3794685,
+    3794686,
+    3794687,
+    3794689,
+    3794691,
+    3794692,
+    3795108,
+    3795187,
+    3795220,
+    3795221,
+    3795506,
+    3857254,
+    3857257,
+    3857258,
+    3857259,
+    3857260,
+    3857262,
+    3857263,
+    3857265,
+    3857266,
+    3857267,
+    3857269,
+    3857270,
+    3857271,
+    3857273,
+    3857278,
+    3857279,
+    3857280,
+    3857281,
+    3857283,
+    3857284,
+    3857285,
+    3857286,
+    3857287,
+    3857288,
+    3857290,
+    3857291,
+    3857294,
+    3857295,
+    3857297,
+    3857298,
+    3857299,
+    3857300,
+    3857301,
+    3869117,
+    3869151,
+    3869152,
+    3869220,
+    3869254,
+    3869321,
+    3869420,
+    3869486,
+    3869519,
+    3869552,
+    3869684,
+    3869685,
+    3893788,
+    3893789,
+    3893790,
+    3893791,
+    3893793,
+    3893794,
+    3893795,
+    3893796,
+    3893798,
+    3893800,
+    3893801,
+    3893802,
+    3893803,
+    3893804,
+    3893805,
+    3893807,
+    3893808,
+    3893809,
+    3893810,
+    3893812,
+    3893815,
+    3893817,
+    3893818,
+    3893820,
+    3893821,
+    3893822,
+    3893823,
+    3893824,
+    3893826,
+    3893827,
+    3893828,
+    3893829,
+    3893832,
+    3893833,
+    3893834,
+    3901733,
+    3901734,
+    3901735,
+    3901736,
+    3901797,
+    3901832,
+    3901833,
+    3902968,
+    3904628,
+    3906390,
+    3930158,
+    3930159,
+    3930160,
+    3930161,
+    3930163,
+    3930167,
+    3930168,
+    3930170,
+    3930171,
+    3930172,
+    3930173,
+    3930174,
+    3930175,
+    3930176,
+    3930177,
+    3930178,
+    3930179,
+    3930182,
+    3930183,
+    3930184,
+    3938638,
+    3938639,
+    3938640,
+    3938641,
+    3938645,
+    3940983,
+    3941018,
+    3941021,
+    3941022,
+    3942226,
+    3942227,
+    3942349,
+    3942382,
+    3942752,
+    3942819
+  ],
+  "val": [
+    3788742,
+    3788744,
+    3788754,
+    3788766,
+    3788769,
+    3788774,
+    3788775,
+    3788776,
+    3857255,
+    3857268,
+    3857272,
+    3857275,
+    3857276,
+    3857292,
+    3857296,
+    3869118,
+    3869219,
+    3893787,
+    3893797,
+    3893799,
+    3893814,
+    3893816,
+    3893825,
+    3893831,
+    3901796,
+    3902239,
+    3930162,
+    3930166,
+    3930169,
+    3930180,
+    3930181,
+    3938643,
+    3938644,
+    3941020
+  ],
+  "test": [
+    3788746,
+    3788757,
+    3788758,
+    3794688,
+    3794690,
+    3795107,
+    3795109,
+    3857256,
+    3857261,
+    3857264,
+    3857274,
+    3857277,
+    3857282,
+    3857289,
+    3857293,
+    3869253,
+    3869354,
+    3893792,
+    3893806,
+    3893811,
+    3893813,
+    3893819,
+    3893830,
+    3902240,
+    3902967,
+    3904629,
+    3906389,
+    3930164,
+    3930165,
+    3938637,
+    3938642,
+    3940878,
+    3941017,
+    3941019,
+    3943043
+  ],
+  "match_to_split": {
+    "3788741": "train",
+    "3788743": "train",
+    "3788745": "train",
+    "3788747": "train",
+    "3788748": "train",
+    "3788749": "train",
+    "3788750": "train",
+    "3788751": "train",
+    "3788752": "train",
+    "3788753": "train",
+    "3788755": "train",
+    "3788756": "train",
+    "3788759": "train",
+    "3788760": "train",
+    "3788761": "train",
+    "3788762": "train",
+    "3788763": "train",
+    "3788764": "train",
+    "3788765": "train",
+    "3788767": "train",
+    "3788768": "train",
+    "3788770": "train",
+    "3788771": "train",
+    "3788772": "train",
+    "3788773": "train",
+    "3794685": "train",
+    "3794686": "train",
+    "3794687": "train",
+    "3794689": "train",
+    "3794691": "train",
+    "3794692": "train",
+    "3795108": "train",
+    "3795187": "train",
+    "3795220": "train",
+    "3795221": "train",
+    "3795506": "train",
+    "3857254": "train",
+    "3857257": "train",
+    "3857258": "train",
+    "3857259": "train",
+    "3857260": "train",
+    "3857262": "train",
+    "3857263": "train",
+    "3857265": "train",
+    "3857266": "train",
+    "3857267": "train",
+    "3857269": "train",
+    "3857270": "train",
+    "3857271": "train",
+    "3857273": "train",
+    "3857278": "train",
+    "3857279": "train",
+    "3857280": "train",
+    "3857281": "train",
+    "3857283": "train",
+    "3857284": "train",
+    "3857285": "train",
+    "3857286": "train",
+    "3857287": "train",
+    "3857288": "train",
+    "3857290": "train",
+    "3857291": "train",
+    "3857294": "train",
+    "3857295": "train",
+    "3857297": "train",
+    "3857298": "train",
+    "3857299": "train",
+    "3857300": "train",
+    "3857301": "train",
+    "3869117": "train",
+    "3869151": "train",
+    "3869152": "train",
+    "3869220": "train",
+    "3869254": "train",
+    "3869321": "train",
+    "3869420": "train",
+    "3869486": "train",
+    "3869519": "train",
+    "3869552": "train",
+    "3869684": "train",
+    "3869685": "train",
+    "3893788": "train",
+    "3893789": "train",
+    "3893790": "train",
+    "3893791": "train",
+    "3893793": "train",
+    "3893794": "train",
+    "3893795": "train",
+    "3893796": "train",
+    "3893798": "train",
+    "3893800": "train",
+    "3893801": "train",
+    "3893802": "train",
+    "3893803": "train",
+    "3893804": "train",
+    "3893805": "train",
+    "3893807": "train",
+    "3893808": "train",
+    "3893809": "train",
+    "3893810": "train",
+    "3893812": "train",
+    "3893815": "train",
+    "3893817": "train",
+    "3893818": "train",
+    "3893820": "train",
+    "3893821": "train",
+    "3893822": "train",
+    "3893823": "train",
+    "3893824": "train",
+    "3893826": "train",
+    "3893827": "train",
+    "3893828": "train",
+    "3893829": "train",
+    "3893832": "train",
+    "3893833": "train",
+    "3893834": "train",
+    "3901733": "train",
+    "3901734": "train",
+    "3901735": "train",
+    "3901736": "train",
+    "3901797": "train",
+    "3901832": "train",
+    "3901833": "train",
+    "3902968": "train",
+    "3904628": "train",
+    "3906390": "train",
+    "3930158": "train",
+    "3930159": "train",
+    "3930160": "train",
+    "3930161": "train",
+    "3930163": "train",
+    "3930167": "train",
+    "3930168": "train",
+    "3930170": "train",
+    "3930171": "train",
+    "3930172": "train",
+    "3930173": "train",
+    "3930174": "train",
+    "3930175": "train",
+    "3930176": "train",
+    "3930177": "train",
+    "3930178": "train",
+    "3930179": "train",
+    "3930182": "train",
+    "3930183": "train",
+    "3930184": "train",
+    "3938638": "train",
+    "3938639": "train",
+    "3938640": "train",
+    "3938641": "train",
+    "3938645": "train",
+    "3940983": "train",
+    "3941018": "train",
+    "3941021": "train",
+    "3941022": "train",
+    "3942226": "train",
+    "3942227": "train",
+    "3942349": "train",
+    "3942382": "train",
+    "3942752": "train",
+    "3942819": "train",
+    "3788742": "val",
+    "3788744": "val",
+    "3788754": "val",
+    "3788766": "val",
+    "3788769": "val",
+    "3788774": "val",
+    "3788775": "val",
+    "3788776": "val",
+    "3857255": "val",
+    "3857268": "val",
+    "3857272": "val",
+    "3857275": "val",
+    "3857276": "val",
+    "3857292": "val",
+    "3857296": "val",
+    "3869118": "val",
+    "3869219": "val",
+    "3893787": "val",
+    "3893797": "val",
+    "3893799": "val",
+    "3893814": "val",
+    "3893816": "val",
+    "3893825": "val",
+    "3893831": "val",
+    "3901796": "val",
+    "3902239": "val",
+    "3930162": "val",
+    "3930166": "val",
+    "3930169": "val",
+    "3930180": "val",
+    "3930181": "val",
+    "3938643": "val",
+    "3938644": "val",
+    "3941020": "val",
+    "3788746": "test",
+    "3788757": "test",
+    "3788758": "test",
+    "3794688": "test",
+    "3794690": "test",
+    "3795107": "test",
+    "3795109": "test",
+    "3857256": "test",
+    "3857261": "test",
+    "3857264": "test",
+    "3857274": "test",
+    "3857277": "test",
+    "3857282": "test",
+    "3857289": "test",
+    "3857293": "test",
+    "3869253": "test",
+    "3869354": "test",
+    "3893792": "test",
+    "3893806": "test",
+    "3893811": "test",
+    "3893813": "test",
+    "3893819": "test",
+    "3893830": "test",
+    "3902240": "test",
+    "3902967": "test",
+    "3904629": "test",
+    "3906389": "test",
+    "3930164": "test",
+    "3930165": "test",
+    "3938637": "test",
+    "3938642": "test",
+    "3940878": "test",
+    "3941017": "test",
+    "3941019": "test",
+    "3943043": "test"
+  },
+  "match_metadata": {
+    "3857276": {
+      "match_id": 3857276,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857271": {
+      "match_id": 3857271,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857296": {
+      "match_id": 3857296,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857274": {
+      "match_id": 3857274,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857255": {
+      "match_id": 3857255,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857272": {
+      "match_id": 3857272,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857278": {
+      "match_id": 3857278,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857277": {
+      "match_id": 3857277,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857273": {
+      "match_id": 3857273,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857275": {
+      "match_id": 3857275,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857261": {
+      "match_id": 3857261,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857290": {
+      "match_id": 3857290,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857298": {
+      "match_id": 3857298,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857285": {
+      "match_id": 3857285,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857282": {
+      "match_id": 3857282,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857297": {
+      "match_id": 3857297,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857294": {
+      "match_id": 3857294,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857266": {
+      "match_id": 3857266,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857284": {
+      "match_id": 3857284,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857254": {
+      "match_id": 3857254,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857265": {
+      "match_id": 3857265,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857301": {
+      "match_id": 3857301,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857268": {
+      "match_id": 3857268,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857269": {
+      "match_id": 3857269,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869321": {
+      "match_id": 3869321,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857292": {
+      "match_id": 3857292,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857295": {
+      "match_id": 3857295,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869685": {
+      "match_id": 3869685,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869684": {
+      "match_id": 3869684,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857256": {
+      "match_id": 3857256,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869151": {
+      "match_id": 3869151,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857257": {
+      "match_id": 3857257,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857258": {
+      "match_id": 3857258,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857288": {
+      "match_id": 3857288,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857267": {
+      "match_id": 3857267,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857287": {
+      "match_id": 3857287,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869486": {
+      "match_id": 3869486,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857260": {
+      "match_id": 3857260,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857264": {
+      "match_id": 3857264,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857289": {
+      "match_id": 3857289,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869254": {
+      "match_id": 3869254,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869118": {
+      "match_id": 3869118,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869519": {
+      "match_id": 3869519,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869354": {
+      "match_id": 3869354,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869552": {
+      "match_id": 3869552,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869420": {
+      "match_id": 3869420,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869220": {
+      "match_id": 3869220,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869219": {
+      "match_id": 3869219,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869253": {
+      "match_id": 3869253,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869152": {
+      "match_id": 3869152,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3869117": {
+      "match_id": 3869117,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857270": {
+      "match_id": 3857270,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857263": {
+      "match_id": 3857263,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857259": {
+      "match_id": 3857259,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857283": {
+      "match_id": 3857283,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857286": {
+      "match_id": 3857286,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857300": {
+      "match_id": 3857300,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857299": {
+      "match_id": 3857299,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857293": {
+      "match_id": 3857293,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857291": {
+      "match_id": 3857291,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857281": {
+      "match_id": 3857281,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857280": {
+      "match_id": 3857280,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857279": {
+      "match_id": 3857279,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3857262": {
+      "match_id": 3857262,
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "comp_season": "FIFA World Cup 2022"
+    },
+    "3930166": {
+      "match_id": 3930166,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930159": {
+      "match_id": 3930159,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930163": {
+      "match_id": 3930163,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930181": {
+      "match_id": 3930181,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930178": {
+      "match_id": 3930178,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930160": {
+      "match_id": 3930160,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930170": {
+      "match_id": 3930170,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938643": {
+      "match_id": 3938643,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938641": {
+      "match_id": 3938641,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938642": {
+      "match_id": 3938642,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938639": {
+      "match_id": 3938639,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938638": {
+      "match_id": 3938638,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938640": {
+      "match_id": 3938640,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938637": {
+      "match_id": 3938637,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938644": {
+      "match_id": 3938644,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941019": {
+      "match_id": 3941019,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942227": {
+      "match_id": 3942227,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930174": {
+      "match_id": 3930174,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930162": {
+      "match_id": 3930162,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930176": {
+      "match_id": 3930176,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930169": {
+      "match_id": 3930169,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942819": {
+      "match_id": 3942819,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3943043": {
+      "match_id": 3943043,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942752": {
+      "match_id": 3942752,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942382": {
+      "match_id": 3942382,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942349": {
+      "match_id": 3942349,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930180": {
+      "match_id": 3930180,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930171": {
+      "match_id": 3930171,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3942226": {
+      "match_id": 3942226,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3938645": {
+      "match_id": 3938645,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930184": {
+      "match_id": 3930184,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941022": {
+      "match_id": 3941022,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941021": {
+      "match_id": 3941021,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941020": {
+      "match_id": 3941020,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941018": {
+      "match_id": 3941018,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3941017": {
+      "match_id": 3941017,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930182": {
+      "match_id": 3930182,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930179": {
+      "match_id": 3930179,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3940983": {
+      "match_id": 3940983,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3940878": {
+      "match_id": 3940878,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930177": {
+      "match_id": 3930177,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930173": {
+      "match_id": 3930173,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930172": {
+      "match_id": 3930172,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930167": {
+      "match_id": 3930167,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930168": {
+      "match_id": 3930168,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930165": {
+      "match_id": 3930165,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930164": {
+      "match_id": 3930164,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930161": {
+      "match_id": 3930161,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930183": {
+      "match_id": 3930183,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930175": {
+      "match_id": 3930175,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3930158": {
+      "match_id": 3930158,
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "comp_season": "UEFA Euro 2024"
+    },
+    "3788758": {
+      "match_id": 3788758,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788773": {
+      "match_id": 3788773,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788765": {
+      "match_id": 3788765,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788761": {
+      "match_id": 3788761,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788760": {
+      "match_id": 3788760,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795108": {
+      "match_id": 3795108,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794687": {
+      "match_id": 3794687,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794690": {
+      "match_id": 3794690,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794685": {
+      "match_id": 3794685,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794692": {
+      "match_id": 3794692,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794689": {
+      "match_id": 3794689,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795107": {
+      "match_id": 3795107,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795187": {
+      "match_id": 3795187,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795220": {
+      "match_id": 3795220,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794686": {
+      "match_id": 3794686,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788763": {
+      "match_id": 3788763,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795506": {
+      "match_id": 3795506,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788769": {
+      "match_id": 3788769,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788766": {
+      "match_id": 3788766,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788764": {
+      "match_id": 3788764,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788755": {
+      "match_id": 3788755,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788754": {
+      "match_id": 3788754,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788762": {
+      "match_id": 3788762,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788747": {
+      "match_id": 3788747,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788741": {
+      "match_id": 3788741,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795109": {
+      "match_id": 3795109,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788770": {
+      "match_id": 3788770,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794688": {
+      "match_id": 3794688,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788774": {
+      "match_id": 3788774,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788771": {
+      "match_id": 3788771,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788772": {
+      "match_id": 3788772,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788768": {
+      "match_id": 3788768,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788767": {
+      "match_id": 3788767,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788753": {
+      "match_id": 3788753,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788759": {
+      "match_id": 3788759,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788757": {
+      "match_id": 3788757,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788745": {
+      "match_id": 3788745,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3795221": {
+      "match_id": 3795221,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788746": {
+      "match_id": 3788746,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3794691": {
+      "match_id": 3794691,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788756": {
+      "match_id": 3788756,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788749": {
+      "match_id": 3788749,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788750": {
+      "match_id": 3788750,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788748": {
+      "match_id": 3788748,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788751": {
+      "match_id": 3788751,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788752": {
+      "match_id": 3788752,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788742": {
+      "match_id": 3788742,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788775": {
+      "match_id": 3788775,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788776": {
+      "match_id": 3788776,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788743": {
+      "match_id": 3788743,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3788744": {
+      "match_id": 3788744,
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "comp_season": "UEFA Euro 2020"
+    },
+    "3893834": {
+      "match_id": 3893834,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893808": {
+      "match_id": 3893808,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893818": {
+      "match_id": 3893818,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893795": {
+      "match_id": 3893795,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893825": {
+      "match_id": 3893825,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893798": {
+      "match_id": 3893798,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893832": {
+      "match_id": 3893832,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893829": {
+      "match_id": 3893829,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893805": {
+      "match_id": 3893805,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901734": {
+      "match_id": 3901734,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893802": {
+      "match_id": 3893802,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893799": {
+      "match_id": 3893799,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893824": {
+      "match_id": 3893824,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893827": {
+      "match_id": 3893827,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893819": {
+      "match_id": 3893819,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893815": {
+      "match_id": 3893815,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893800": {
+      "match_id": 3893800,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893816": {
+      "match_id": 3893816,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893830": {
+      "match_id": 3893830,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893833": {
+      "match_id": 3893833,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901833": {
+      "match_id": 3901833,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901736": {
+      "match_id": 3901736,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3902968": {
+      "match_id": 3902968,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893793": {
+      "match_id": 3893793,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893826": {
+      "match_id": 3893826,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893823": {
+      "match_id": 3893823,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893813": {
+      "match_id": 3893813,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893790": {
+      "match_id": 3893790,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893796": {
+      "match_id": 3893796,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893831": {
+      "match_id": 3893831,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3906390": {
+      "match_id": 3906390,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893804": {
+      "match_id": 3893804,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893791": {
+      "match_id": 3893791,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901733": {
+      "match_id": 3901733,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893810": {
+      "match_id": 3893810,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893787": {
+      "match_id": 3893787,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893820": {
+      "match_id": 3893820,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893817": {
+      "match_id": 3893817,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3904629": {
+      "match_id": 3904629,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3906389": {
+      "match_id": 3906389,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893821": {
+      "match_id": 3893821,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3904628": {
+      "match_id": 3904628,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893806": {
+      "match_id": 3893806,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893801": {
+      "match_id": 3893801,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893797": {
+      "match_id": 3893797,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893822": {
+      "match_id": 3893822,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893814": {
+      "match_id": 3893814,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901832": {
+      "match_id": 3901832,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3902967": {
+      "match_id": 3902967,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901797": {
+      "match_id": 3901797,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901796": {
+      "match_id": 3901796,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3902240": {
+      "match_id": 3902240,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3902239": {
+      "match_id": 3902239,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3901735": {
+      "match_id": 3901735,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893811": {
+      "match_id": 3893811,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893812": {
+      "match_id": 3893812,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893809": {
+      "match_id": 3893809,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893807": {
+      "match_id": 3893807,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893788": {
+      "match_id": 3893788,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893789": {
+      "match_id": 3893789,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893794": {
+      "match_id": 3893794,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893792": {
+      "match_id": 3893792,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893828": {
+      "match_id": 3893828,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    },
+    "3893803": {
+      "match_id": 3893803,
+      "competition": "Women's World Cup",
+      "season": "2023",
+      "comp_season": "Women's World Cup 2023"
+    }
+  }
+}

@@ -1,200 +1,605 @@
 {
-  "session": "3.5",
+  "session": "6_v2_final",
   "seed": 42,
   "device": "cuda",
+  "has_catboost": true,
   "n_outfield_engagements": 63515,
-  "n_excluded_gk_other": 35,
+  "n_base_features": 30,
+  "n_full_features": 52,
   "split_counts": {
     "train": 45110,
     "val": 9349,
     "test": 9056
   },
   "propensity": {
-    "test_roc_auc": 0.6858354164395807,
-    "test_brier": 0.15238603360154426,
-    "train_commit_rate": 0.19472400798049214,
-    "ipw_min": 0.2371818572282791,
-    "ipw_mean": 0.9606266617774963,
-    "ipw_max": 3.8944802284240723
+    "test_roc_auc": 0.6886633674847873,
+    "test_brier": 0.14032061398029327,
+    "train_commit_rate": 0.17459543338505876,
+    "ipw_min": 0.226308211684227,
+    "ipw_mean": 0.9658099412918091,
+    "ipw_max": 3.491908550262451,
+    "kish_ess_commit": 5934.9453125,
+    "kish_ess_commit_pct": 75.35481605510411,
+    "kish_ess_hold": 36714.58203125,
+    "kish_ess_hold_pct": 98.60499014677445,
+    "smd_before_mean": 0.12647330373446536,
+    "smd_after_mean": 0.034905985984995294,
+    "smd_by_covariate": {
+      "epv_before": {
+        "before": 0.024318075756550133,
+        "after": 0.00036252078184517906
+      },
+      "ball_dist_to_def_goal": {
+        "before": 0.16092186679367024,
+        "after": 0.05639038303072013
+      },
+      "n_cover_goal_side": {
+        "before": 0.15176729493636446,
+        "after": 0.010354924979583178
+      },
+      "nearest_cover_dist": {
+        "before": 0.03852706400785738,
+        "after": 0.028181545553400654
+      },
+      "dist_presser_to_ball": {
+        "before": 0.07044536936722584,
+        "after": 0.06427952984264508
+      },
+      "presser_closing_cos": {
+        "before": 0.23773890965502537,
+        "after": 0.03683389379245001
+      },
+      "local_num_adv_10m": {
+        "before": 0.1516938028318938,
+        "after": 0.03531948218971564
+      },
+      "frac_blocked_pass_lanes": {
+        "before": 0.1763740465271357,
+        "after": 0.04752560770960249
+      }
+    }
   },
   "commit_success": {
-    "test_roc_auc": 0.6033416452375386,
-    "test_brier": 0.2153536081314087,
-    "n_test_commits": 1867,
-    "mean_ev_win_test": -0.013816926628351212,
-    "mean_ev_lost_test": 0.006112255621701479
+    "test_roc_auc": 0.6083699794781589,
+    "test_brier": 0.21267779171466827,
+    "n_test_commits": 1677
   },
   "models_test": {
     "trivial_mean": {
-      "overall_rmse": 0.04165973021964108,
-      "overall_mae": 0.014711244963109493,
-      "commit_rmse": 0.05603517664646058,
-      "hold_rmse": 0.037024383403743345,
-      "r2": 0.0005145072937011719,
-      "pearson_r": 0.0277587678283453
+      "overall_rmse": 0.04165928171074208,
+      "overall_mae": 0.014719542115926743,
+      "commit_rmse": 0.05142399589215351,
+      "hold_rmse": 0.03910148284762994,
+      "r2": 0.0005360245704650879,
+      "pearson_r": 0.02774418517947197,
+      "rmse_ci95": [
+        0.03637452805414796,
+        0.04670929368585348
+      ],
+      "r2_ci95": [
+        -0.001403862237930298,
+        0.002465711534023285
+      ],
+      "r_ci95": [
+        0.0056510761913807096,
+        0.05372700991263478
+      ]
     },
     "model_c_xgb_nocover": {
-      "overall_rmse": 0.04130003025355671,
-      "overall_mae": 0.014648660086095333,
-      "commit_rmse": 0.05591882163412329,
-      "hold_rmse": 0.036559509311428165,
-      "r2": 0.01769953966140747,
-      "pearson_r": 0.1344641149044037
+      "overall_rmse": 0.04137257244436145,
+      "overall_mae": 0.014742839150130749,
+      "commit_rmse": 0.05116943169723078,
+      "hold_rmse": 0.0388026430595807,
+      "r2": 0.014245808124542236,
+      "pearson_r": 0.12205035239458084,
+      "rmse_ci95": [
+        0.036251704767346384,
+        0.04632176598533988
+      ],
+      "r2_ci95": [
+        -0.0009338051080703735,
+        0.027465021610259998
+      ],
+      "r_ci95": [
+        0.073367222780835,
+        0.16960186643256445
+      ]
     },
     "model_a_xgb_full": {
-      "overall_rmse": 0.04122977888215935,
-      "overall_mae": 0.014622019603848457,
-      "commit_rmse": 0.055782484941142435,
-      "hold_rmse": 0.03651368761993257,
-      "r2": 0.021038532257080078,
-      "pearson_r": 0.14671190083026886
+      "overall_rmse": 0.04116492686013054,
+      "overall_mae": 0.014657916501164436,
+      "commit_rmse": 0.051232747097451216,
+      "hold_rmse": 0.03851153314261144,
+      "r2": 0.024115800857543945,
+      "pearson_r": 0.158194899559021,
+      "rmse_ci95": [
+        0.03597761811688542,
+        0.046170585229992865
+      ],
+      "r2_ci95": [
+        0.009287165105342865,
+        0.038912457227706906
+      ],
+      "r_ci95": [
+        0.10375183598330567,
+        0.2142753802382326
+      ]
     },
     "model_b_lgbm_full": {
-      "overall_rmse": 0.04130452876685523,
-      "overall_mae": 0.014648081734776497,
-      "commit_rmse": 0.05573514532316727,
-      "hold_rmse": 0.03663866734053482,
-      "r2": 0.017485618591308594,
-      "pearson_r": 0.1329210102558136
+      "overall_rmse": 0.041054613451795646,
+      "overall_mae": 0.014632927253842354,
+      "commit_rmse": 0.050701693425004635,
+      "hold_rmse": 0.038526735173539405,
+      "r2": 0.029339134693145752,
+      "pearson_r": 0.17633989453315735,
+      "rmse_ci95": [
+        0.03598893452435732,
+        0.04609746960923076
+      ],
+      "r2_ci95": [
+        0.01408277004957199,
+        0.04420019090175629
+      ],
+      "r_ci95": [
+        0.12304915598790274,
+        0.23228305649865721
+      ]
     },
-    "model_e_gat_mse_360": {
-      "overall_rmse": 0.0412999231401251,
-      "overall_mae": 0.015462211333215237,
-      "commit_rmse": 0.05533602956605044,
-      "hold_rmse": 0.03678893093645376,
-      "r2": 0.017704665660858154,
-      "pearson_r": 0.13694167137145996
+    "model_e_gat_mse": {
+      "overall_rmse": 0.041183779794134734,
+      "overall_mae": 0.015115683898329735,
+      "commit_rmse": 0.051184081212450196,
+      "hold_rmse": 0.03855095536083191,
+      "r2": 0.023221731185913086,
+      "pearson_r": 0.15275444090366364,
+      "rmse_ci95": [
+        0.03620758820325136,
+        0.046126806549727915
+      ],
+      "r2_ci95": [
+        0.008327946066856384,
+        0.035936273634433746
+      ],
+      "r_ci95": [
+        0.10454709048302864,
+        0.19855731442541733
+      ]
     },
     "model_f_hybrid_gat_xgb": {
-      "overall_rmse": 0.0412443021994315,
-      "overall_mae": 0.014636331237852573,
-      "commit_rmse": 0.05588631013888974,
-      "hold_rmse": 0.03649311113474928,
-      "r2": 0.020348727703094482,
-      "pearson_r": 0.1450909823179245
+      "overall_rmse": 0.04120429107439443,
+      "overall_mae": 0.014701071195304394,
+      "commit_rmse": 0.051384325033334205,
+      "hold_rmse": 0.03851730034494306,
+      "r2": 0.022248566150665283,
+      "pearson_r": 0.16440880298614502,
+      "rmse_ci95": [
+        0.03599156411364675,
+        0.04625194231048226
+      ],
+      "r2_ci95": [
+        0.010120922327041626,
+        0.034165824949741366
+      ],
+      "r_ci95": [
+        0.10093848739267218,
+        0.2260948264631285
+      ]
     },
-    "decomposed_commit_xgb_hold": {
-      "overall_rmse": 0.041202280809931636,
-      "overall_mae": 0.014583262614905834,
-      "commit_rmse": 0.05568384563518863,
-      "hold_rmse": 0.03651368761993257,
-      "r2": 0.022343933582305908,
-      "pearson_r": 0.15128156542778015
+    "model_h1_decomp_2way": {
+      "overall_rmse": 0.04114156076625333,
+      "overall_mae": 0.014632299542427063,
+      "commit_rmse": 0.051131284609319996,
+      "hold_rmse": 0.03851153314261144,
+      "r2": 0.02522331476211548,
+      "pearson_r": 0.1622091829776764,
+      "rmse_ci95": [
+        0.0359245584346354,
+        0.04618232799693942
+      ],
+      "r2_ci95": [
+        0.00885823518037796,
+        0.04082578420639038
+      ],
+      "r_ci95": [
+        0.10153961163556205,
+        0.22225948867599044
+      ]
+    },
+    "model_h2_decomp_4out": {
+      "overall_rmse": 0.04084922608413002,
+      "overall_mae": 0.014700891450047493,
+      "commit_rmse": 0.05048061059865288,
+      "hold_rmse": 0.03832424781581642,
+      "r2": 0.03902679681777954,
+      "pearson_r": 0.2013070434331894,
+      "rmse_ci95": [
+        0.035786529444158076,
+        0.04580365885049105
+      ],
+      "r2_ci95": [
+        0.016181798279285432,
+        0.060340939462184905
+      ],
+      "r_ci95": [
+        0.13496764933724625,
+        0.2666504715513522
+      ]
+    },
+    "model_i_val_ensemble": {
+      "overall_rmse": 0.04102726895945594,
+      "overall_mae": 0.014631911180913448,
+      "commit_rmse": 0.050997811032487274,
+      "hold_rmse": 0.03840195998385293,
+      "r2": 0.030631721019744873,
+      "pearson_r": 0.19217923283576965,
+      "rmse_ci95": [
+        0.035896346997469665,
+        0.04609330613166094
+      ],
+      "r2_ci95": [
+        0.017589206993579864,
+        0.043243780732154846
+      ],
+      "r_ci95": [
+        0.13739496599187903,
+        0.24750571947580519
+      ]
+    },
+    "model_g_catboost_full": {
+      "overall_rmse": 0.04124896060381863,
+      "overall_mae": 0.014630991965532303,
+      "commit_rmse": 0.05165261698551546,
+      "hold_rmse": 0.03849441385305264,
+      "r2": 0.020127415657043457,
+      "pearson_r": 0.1496046930551529,
+      "rmse_ci95": [
+        0.03603647267445922,
+        0.04630948584526777
+      ],
+      "r2_ci95": [
+        0.008101226389408111,
+        0.03312663286924362
+      ],
+      "r_ci95": [
+        0.09185224001128031,
+        0.21078713428240747
+      ]
     }
   },
-  "ablation_deltas": {
-    "xgb_full_vs_nocover_rmse_gain": 7.025137139736459e-05,
-    "hybrid_vs_xgb_full_rmse_gain": -1.452331727215539e-05,
-    "gat_mse_vs_trivial_rmse_gain": 0.0003598070795159808
+  "ensemble_weights": {
+    "commit": {
+      "xgb_full": 0.14285714285714288,
+      "lgbm_full": 0.14285714285714288,
+      "gat_mse": 0.14285714285714288,
+      "hybrid_gat_xgb": 0.14285714285714288,
+      "decomp_4out": 0.14285714285714288,
+      "decomp_2way": 0.14285714285714288,
+      "catboost_full": 0.14285714285714288
+    },
+    "hold": {
+      "xgb_full": 0.14285714285714288,
+      "lgbm_full": 0.14285714285714288,
+      "gat_mse": 0.14285714285714288,
+      "hybrid_gat_xgb": 0.14285714285714288,
+      "decomp_4out": 0.14285714285714288,
+      "decomp_2way": 0.14285714285714288,
+      "catboost_full": 0.14285714285714288
+    }
   },
-  "gat_mse_training": {
-    "device": "cuda",
-    "loss_fn": "Masked IPW-weighted MSELoss (target_scale=10.0, clip_grad_norm=1.0)",
-    "best_epoch": 11,
-    "best_val_mse_scaled": 0.22072364520434964,
-    "train_seconds": 216.81,
-    "checkpoint": "models/gat_mse_commit_contain.pt",
-    "pca_8d_explained_variance": 0.9989497661590576
+  "paired_bootstrap_significance": {
+    "xgb_full_vs_nocover": {
+      "rmse_improvement": {
+        "mean_diff": 0.00021167883649468423,
+        "ci_low": -6.964029744267463e-05,
+        "ci_high": 0.0005046965554356574,
+        "p_value_one_sided": 0.07
+      },
+      "r_improvement": {
+        "mean_diff": 0.03713180858910019,
+        "ci_low": -0.01165044694924331,
+        "ci_high": 0.08948092245277611,
+        "p_value_one_sided": 0.074
+      }
+    },
+    "ensemble_vs_nocover": {
+      "rmse_improvement": {
+        "mean_diff": 0.00035071007534861565,
+        "ci_low": 0.00010745683684945107,
+        "ci_high": 0.0005982966162264347,
+        "p_value_one_sided": 0.002
+      },
+      "r_improvement": {
+        "mean_diff": 0.071259474766465,
+        "ci_low": 0.02355436448229683,
+        "ci_high": 0.12109883830845894,
+        "p_value_one_sided": 0.002
+      }
+    }
+  },
+  "causal_learners_test": {
+    "corr_ens_dr_pearson": 0.5917107462882996,
+    "corr_ens_dr_spearman": 0.7691948861221822,
+    "corr_ens_r_pearson": 0.5816977024078369,
+    "corr_ens_r_spearman": 0.7471175466502932,
+    "corr_dr_r_pearson": 0.4450289011001587
+  },
+  "offpolicy_aipw_val_sweep": [
+    {
+      "name": "tau=0.0",
+      "tau": 0.0,
+      "val_commit_rate": 0.9705850893143652,
+      "val_aipw_epv": 0.002680195438784226
+    },
+    {
+      "name": "val_P50",
+      "tau": 0.0020351733546704054,
+      "val_commit_rate": 0.49994651834420795,
+      "val_aipw_epv": 0.0014032012241713986
+    },
+    {
+      "name": "val_P60",
+      "tau": 0.0024114998523145914,
+      "val_commit_rate": 0.40004278532463367,
+      "val_aipw_epv": 0.0014548053389040422
+    },
+    {
+      "name": "val_P70",
+      "tau": 0.0030192197300493717,
+      "val_commit_rate": 0.3000320889934752,
+      "val_aipw_epv": 0.001966335364273665
+    },
+    {
+      "name": "val_P80",
+      "tau": 0.004256136249750853,
+      "val_commit_rate": 0.20002139266231683,
+      "val_aipw_epv": 0.002493659282791003
+    },
+    {
+      "name": "val_P85",
+      "tau": 0.0052927709184587,
+      "val_commit_rate": 0.1500695261525297,
+      "val_aipw_epv": 0.0014599060436342299
+    },
+    {
+      "name": "val_P90",
+      "tau": 0.006751841865479946,
+      "val_commit_rate": 0.10001069633115842,
+      "val_aipw_epv": 0.002049176546391874
+    }
+  ],
+  "offpolicy_aipw_test": {
+    "Always Commit": {
+      "commit_rate": 1.0,
+      "mean": 0.00012659247828714554,
+      "ci_low": -0.002535878451181022,
+      "ci_high": 0.00289554726086658
+    },
+    "Always Hold": {
+      "commit_rate": 0.0,
+      "mean": 0.0036591857075543932,
+      "ci_low": 0.0026232836092116812,
+      "ci_high": 0.004765656414474557
+    },
+    "Observed Defender Policy": {
+      "commit_rate": 0.18518109540636044,
+      "mean": 0.0030072847405256628,
+      "ci_low": 0.0020155597427945343,
+      "ci_high": 0.004052544952631664
+    },
+    "Our Policy (Val-Opt AIPW val_P50)": {
+      "commit_rate": 0.5059628975265018,
+      "mean": 0.0009320833387560926,
+      "ci_low": -0.000894444639640592,
+      "ci_high": 0.0028690492930441747
+    },
+    "Our Policy (Val-P80 Calibrated)": {
+      "commit_rate": 0.2137809187279152,
+      "mean": 0.0017277477712156516,
+      "ci_low": 0.00027500903318764436,
+      "ci_high": 0.0034565284102651647
+    },
+    "DR-Learner Policy (Val-P80)": {
+      "commit_rate": 0.2083701413427562,
+      "mean": 0.003407879891430635,
+      "ci_low": 0.0009383510926323665,
+      "ci_high": 0.005975705516571931
+    },
+    "R-Learner Policy (Val-P80)": {
+      "commit_rate": 0.2122349823321555,
+      "mean": 0.0016002531814699212,
+      "ci_low": 7.246632286344714e-05,
+      "ci_high": 0.0034527260702595197
+    }
   },
   "calibration": {
-    "best_primary_model": "decomp_commit_xgb",
-    "tau_val_p80": 0.005742358509451151,
-    "tau_val_mean": 0.0035236349795013666,
-    "tau_decomp_val_p80": 0.005742358509451151,
-    "tau_decomp_val_mean": 0.0035236349795013666,
-    "test_empirical_commit_rate": 0.20616166077738515,
-    "test_calibrated_opt_commit_rate_p80": 0.21411219081272084,
-    "test_calibrated_opt_commit_rate_mean": 0.321113074204947,
-    "test_alignment_rate_p80": 0.6791077738515902
+    "primary_model": "model_i_val_ensemble",
+    "tau_val_p80": 0.004256136249750853,
+    "tau_val_opt_aipw_name": "val_P50",
+    "tau_val_opt_aipw": 0.0020351733546704054,
+    "test_empirical_commit_rate": 0.18518109540636044,
+    "test_calibrated_opt_commit_rate_p80": 0.2137809187279152,
+    "test_alignment_rate_p80": 0.6867270318021201
+  },
+  "horizon_sensitivity": {
+    "3s": {
+      "xgb_nocover": {
+        "overall_rmse": 0.03744296508702048,
+        "overall_mae": 0.01152647752314806,
+        "commit_rmse": 0.04988040497809362,
+        "hold_rmse": 0.033987441280855464,
+        "r2": 0.03767424821853638,
+        "pearson_r": 0.198759526014328
+      },
+      "xgb_full": {
+        "overall_rmse": 0.037307104249632406,
+        "overall_mae": 0.0115271070972085,
+        "commit_rmse": 0.04993330019590256,
+        "hold_rmse": 0.03378583453034855,
+        "r2": 0.044645071029663086,
+        "pearson_r": 0.2144409865140915
+      },
+      "rmse_gain": 0.00013586083738807708,
+      "r_gain": 0.01568146049976349
+    },
+    "6s": {
+      "xgb_nocover": {
+        "overall_rmse": 0.04137257244436145,
+        "overall_mae": 0.014742839150130749,
+        "commit_rmse": 0.05116943169723078,
+        "hold_rmse": 0.0388026430595807,
+        "r2": 0.014245808124542236,
+        "pearson_r": 0.12205035239458084
+      },
+      "xgb_full": {
+        "overall_rmse": 0.04116492686013054,
+        "overall_mae": 0.014657916501164436,
+        "commit_rmse": 0.051232747097451216,
+        "hold_rmse": 0.03851153314261144,
+        "r2": 0.024115800857543945,
+        "pearson_r": 0.158194899559021
+      },
+      "rmse_gain": 0.00020764558423090607,
+      "r_gain": 0.036144547164440155
+    },
+    "10s": {
+      "xgb_nocover": {
+        "overall_rmse": 0.0471561736015563,
+        "overall_mae": 0.01743278093636036,
+        "commit_rmse": 0.052559489760315256,
+        "hold_rmse": 0.04583944425339727,
+        "r2": 0.011733412742614746,
+        "pearson_r": 0.10931217670440674
+      },
+      "xgb_full": {
+        "overall_rmse": 0.046967174880360694,
+        "overall_mae": 0.01734231412410736,
+        "commit_rmse": 0.05244539030842981,
+        "hold_rmse": 0.04563052787753418,
+        "r2": 0.019639432430267334,
+        "pearson_r": 0.14565041661262512
+      },
+      "rmse_gain": 0.00018899872119560596,
+      "r_gain": 0.036338239908218384
+    }
+  },
+  "loto_unseen_euro_2024": {
+    "unseen_tournament": "UEFA Euro 2024",
+    "n_test_matches": 51,
+    "n_test_rows": 12969,
+    "xgb_nocover": {
+      "overall_rmse": 0.039078583982335435,
+      "overall_mae": 0.014296879060566425,
+      "commit_rmse": 0.04719843887253707,
+      "hold_rmse": 0.037308641044467704,
+      "r2": 0.01752859354019165,
+      "pearson_r": 0.13409727811813354
+    },
+    "xgb_full": {
+      "overall_rmse": 0.03892834843698674,
+      "overall_mae": 0.014210167340934277,
+      "commit_rmse": 0.047421471253896355,
+      "hold_rmse": 0.03706590088580094,
+      "r2": 0.025068223476409912,
+      "pearson_r": 0.1620132476091385
+    },
+    "rmse_gain": 0.00015023554534869532,
+    "r_gain": 0.027915969491004944
   },
   "tactical_sanity_test": {
     "by_role": {
       "CB": {
         "n": 1293,
-        "actual_commit_rate": 0.25212683681361175,
-        "calibrated_opt_commit_rate": 0.38979118329466356,
-        "alignment_rate": 0.5421500386697602,
-        "mean_calibrated_adv": 0.0014856628840789199
+        "actual_commit_rate": 0.2273781902552204,
+        "calibrated_opt_commit_rate": 0.3580819798917247,
+        "alignment_rate": 0.576952822892498,
+        "mean_calibrated_adv": 0.0002575365942902863
       },
       "FB/WB": {
         "n": 1532,
-        "actual_commit_rate": 0.25522193211488253,
-        "calibrated_opt_commit_rate": 0.23759791122715404,
-        "alignment_rate": 0.6442558746736292,
-        "mean_calibrated_adv": -0.0020152812357991934
+        "actual_commit_rate": 0.23694516971279372,
+        "calibrated_opt_commit_rate": 0.2447780678851175,
+        "alignment_rate": 0.6331592689295039,
+        "mean_calibrated_adv": -0.0009113388368859887
       },
       "CDM": {
         "n": 1766,
-        "actual_commit_rate": 0.2582106455266138,
-        "calibrated_opt_commit_rate": 0.2480181200453001,
-        "alignment_rate": 0.6149490373725934,
-        "mean_calibrated_adv": -0.0019206709694117308
+        "actual_commit_rate": 0.2304643261608154,
+        "calibrated_opt_commit_rate": 0.22423556058890148,
+        "alignment_rate": 0.6325028312570782,
+        "mean_calibrated_adv": -0.0012910010991618037
       },
       "CM/AM": {
         "n": 2018,
-        "actual_commit_rate": 0.18186323092170467,
-        "calibrated_opt_commit_rate": 0.16897918731417244,
-        "alignment_rate": 0.7155599603567889,
-        "mean_calibrated_adv": -0.0030066347680985928
+        "actual_commit_rate": 0.16005946481665015,
+        "calibrated_opt_commit_rate": 0.199207135777998,
+        "alignment_rate": 0.7130822596630327,
+        "mean_calibrated_adv": -0.0013585026608780026
       },
       "ATT": {
         "n": 2447,
-        "actual_commit_rate": 0.13363302002451982,
-        "calibrated_opt_commit_rate": 0.1193297915815284,
-        "alignment_rate": 0.7895382100531263,
-        "mean_calibrated_adv": -0.0036962658632546663
+        "actual_commit_rate": 0.11851246424192889,
+        "calibrated_opt_commit_rate": 0.12259910093992644,
+        "alignment_rate": 0.7956681651001226,
+        "mean_calibrated_adv": -0.001954722451046109
       }
     },
     "by_cover": {
       "0": {
         "n": 652,
-        "actual_commit_rate": 0.2469325153374233,
-        "calibrated_opt_commit_rate": 0.16257668711656442,
-        "alignment_rate": 0.6825153374233128,
-        "mean_calibrated_adv": -0.0034714743960648775
+        "actual_commit_rate": 0.23159509202453987,
+        "calibrated_opt_commit_rate": 0.1656441717791411,
+        "alignment_rate": 0.6886503067484663,
+        "mean_calibrated_adv": -0.0017236439744010568
       },
       "1": {
         "n": 1591,
-        "actual_commit_rate": 0.2350722815839095,
-        "calibrated_opt_commit_rate": 0.17473287240729102,
-        "alignment_rate": 0.6932746700188561,
-        "mean_calibrated_adv": -0.002207678509876132
+        "actual_commit_rate": 0.22124450031426776,
+        "calibrated_opt_commit_rate": 0.18541797611565053,
+        "alignment_rate": 0.6863607793840352,
+        "mean_calibrated_adv": -0.0010233655339106917
       },
       "2+": {
         "n": 6813,
-        "actual_commit_rate": 0.1955085865257596,
-        "calibrated_opt_commit_rate": 0.22824012916483194,
-        "alignment_rate": 0.6754733597534126,
-        "mean_calibrated_adv": -0.0020394374150782824
+        "actual_commit_rate": 0.1723176280639953,
+        "calibrated_opt_commit_rate": 0.22501100836635843,
+        "alignment_rate": 0.6866285043299575,
+        "mean_calibrated_adv": -0.0011912165209650993
       }
     },
     "by_zone": {
       "central": {
         "n": 1791,
-        "actual_commit_rate": 0.17755443886097153,
-        "calibrated_opt_commit_rate": 0.2869905080960357,
-        "alignment_rate": 0.6527079843662759,
-        "mean_calibrated_adv": -0.0010836805449798703
+        "actual_commit_rate": 0.15466219988833055,
+        "calibrated_opt_commit_rate": 0.25907314349525407,
+        "alignment_rate": 0.6823003908431045,
+        "mean_calibrated_adv": -0.0009049053187482059
       },
       "half_space": {
         "n": 2663,
-        "actual_commit_rate": 0.19564401051445737,
-        "calibrated_opt_commit_rate": 0.29402929027412694,
-        "alignment_rate": 0.6447615471273,
-        "mean_calibrated_adv": -0.0008152334485203028
+        "actual_commit_rate": 0.17686819376642884,
+        "calibrated_opt_commit_rate": 0.2688696958317687,
+        "alignment_rate": 0.6616597822005257,
+        "mean_calibrated_adv": -0.00062848738161847
       },
       "wide": {
         "n": 4602,
-        "actual_commit_rate": 0.22338113863537593,
-        "calibrated_opt_commit_rate": 0.1395045632333768,
-        "alignment_rate": 0.7092568448500652,
-        "mean_calibrated_adv": -0.0033808487933129072
+        "actual_commit_rate": 0.20186875271621035,
+        "calibrated_opt_commit_rate": 0.16427640156453716,
+        "alignment_rate": 0.7029552368535419,
+        "mean_calibrated_adv": -0.0016456759767606854
       }
     }
+  },
+  "gat_mse_training": {
+    "device": "cuda",
+    "best_epoch": 6,
+    "best_val_mse_scaled": 0.2145880605399462,
+    "train_seconds": 110.97,
+    "pca_8d_explained_variance": 0.994071364402771
   },
   "leaderboard_counts": {
     "total_outfield_players_ge30": 812,
     "defenders_cb_fb_cdm_ge30": 421
   },
-  "runtime_seconds": 256.23
+  "runtime_seconds": 176.62
 }

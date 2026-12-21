@@ -176,7 +176,7 @@ def plot_fig1_freeze_frames(test_df: pd.DataFrame) -> None:
     legend_handles = [
         plt.Line2D([0], [0], marker="*", color="w", label="Ball Carrier", markerfacecolor=C_YELLOW, markeredgecolor=C_DARK, markersize=13),
         plt.Line2D([0], [0], marker="o", color="w", label="Pressing Defender", markerfacecolor=C_BLUE, markeredgecolor=C_DARK, markeredgewidth=1.8, markersize=10),
-        plt.Line2D([0], [0], marker="o", color="w", label="Goal-Side Cover (<=25m)", markerfacecolor=C_TEAL, markeredgecolor="white", markersize=10),
+        plt.Line2D([0], [0], marker="o", color="w", label="Goal-Side Cover (<=25 yd)", markerfacecolor=C_TEAL, markeredgecolor="white", markersize=10),
         plt.Line2D([0], [0], marker="o", color="w", label="Other Defender", markerfacecolor=C_BLUE, markeredgecolor="white", markersize=8),
         plt.Line2D([0], [0], marker="o", color="w", label="Attacking Option", markerfacecolor=C_ORANGE, markeredgecolor="white", markersize=8),
         mpatches.Patch(facecolor="#DBEAFE", edgecolor="#93C5FD", alpha=0.5, label="360 Visible Area"),
@@ -278,7 +278,12 @@ def plot_fig2_tactical_boundaries(test_df: pd.DataFrame, metrics: dict[str, Any]
 # Figure 3: Full v2 10-Model Benchmark & 360 Cover Ablation (with 95% CIs)
 # ---------------------------------------------------------------------------
 def plot_fig3_model_benchmark(metrics: dict[str, Any]) -> None:
-    m = metrics["models_test"]
+    m = dict(metrics["models_test"])
+    s9_path = RESULTS_DIR / "session9_ablation_metrics.json"
+    s9 = safe_load_json(s9_path) if s9_path.exists() else None
+    if s9 and "4-Outcome No-Cover" in s9.get("two_by_two", {}):
+        m["model_h2_nocover_4out"] = s9["two_by_two"]["4-Outcome No-Cover"]
+
     ordered = [
         ("Trivial Mean Baseline", "trivial_mean", C_GRAY),
         ("XGB No-Cover (Base, 30 cols)", "model_c_xgb_nocover", C_ORANGE),
@@ -287,9 +292,10 @@ def plot_fig3_model_benchmark(metrics: dict[str, Any]) -> None:
         ("XGB Full (IPW, 52 cols)", "model_a_xgb_full", C_BLUE),
         ("2-Way Decomp Commit", "model_h1_decomp_2way", C_BLUE),
         ("Hybrid GAT+XGB (IPW)", "model_f_hybrid_gat_xgb", C_BLUE),
+        ("4-Outcome No-Cover (30 cols)", "model_h2_nocover_4out", "#EA580C"),
         ("LightGBM Full (IPW)", "model_b_lgbm_full", C_BLUE),
         ("Val-Weighted Ensemble", "model_i_val_ensemble", "#0F766E"),
-        ("4-Outcome Decomposed (Best)", "model_h2_decomp_4out", C_TEAL),
+        ("4-Outcome Full (52 cols, Best)", "model_h2_decomp_4out", C_TEAL),
     ]
     ordered = [x for x in ordered if x[1] in m]
 
@@ -302,8 +308,8 @@ def plot_fig3_model_benchmark(metrics: dict[str, Any]) -> None:
     h_rmse = [m[x[1]]["hold_rmse"] for x in ordered]
     colors = [x[2] for x in ordered]
 
-    fig = plt.figure(figsize=(16.5, 7.6))
-    gs = gridspec.GridSpec(1, 2, width_ratios=[1.2, 1.0], wspace=0.28)
+    fig = plt.figure(figsize=(17.0, 7.8))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.34)
 
     ax_l = fig.add_subplot(gs[0, 0])
     y_pos = np.arange(len(labels))
@@ -324,27 +330,28 @@ def plot_fig3_model_benchmark(metrics: dict[str, Any]) -> None:
 
     rel_xgb = (m["model_a_xgb_full"]["pearson_r"] / m["model_c_xgb_nocover"]["pearson_r"] - 1.0) * 100.0
     rel_4out = (m["model_h2_decomp_4out"]["pearson_r"] / m["model_c_xgb_nocover"]["pearson_r"] - 1.0) * 100.0
+    p_xgb = metrics["paired_bootstrap_significance"]["xgb_full_vs_nocover"]["r_improvement"]["p_value_one_sided"]
     p_ens = metrics["paired_bootstrap_significance"]["ensemble_vs_nocover"]["r_improvement"]["p_value_one_sided"]
     ax_l.annotate(
-        f"360 Cover Ablation:\nXGB Full: +{rel_xgb:.1f}% rel. r\n4-Outcome: +{rel_4out:.1f}% rel. r\nEnsemble vs Base: p={p_ens:.4f}",
+        f"Disentangled Lift vs. No-Cover:\nXGB Cover-Only: +{rel_xgb:.1f}% rel. r (p={p_xgb:.3f})\n4-Out (Decomp+Cover): +{rel_4out:.1f}% rel. r\nEnsemble (Arch+Cover): p={p_ens:.4f}",
         xy=(0.1582, 4),
-        xytext=(0.240, -0.45),
-        fontsize=8.1,
+        xytext=(0.205, -0.52),
+        fontsize=7.6,
         fontweight="bold",
         color=C_DARK,
-        bbox=dict(boxstyle="round,pad=0.45", facecolor="#FEF3C7", edgecolor=C_YELLOW, linewidth=1.4),
-        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.5, connectionstyle="arc3,rad=0.22"),
+        bbox=dict(boxstyle="round,pad=0.40", facecolor="#FEF3C7", edgecolor=C_YELLOW, linewidth=1.3),
+        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.5, connectionstyle="arc3,rad=0.20"),
     )
 
     ax_l.set_yticks(y_pos)
     ax_l.set_yticklabels(labels, fontsize=9.0)
     ax_l.set_xlabel("Held-Out Test Pearson r (with 95% Match-Block Bootstrap CI)", fontweight="bold")
-    ax_l.set_xlim(0, 0.395)
-    ax_l.set_ylim(-0.75, len(labels) - 0.35)
+    ax_l.set_xlim(0, 0.415)
+    ax_l.set_ylim(-0.80, len(labels) - 0.35)
     ax_l.grid(axis="x", linestyle="--", alpha=0.35)
     ax_l.spines["top"].set_visible(False)
     ax_l.spines["right"].set_visible(False)
-    ax_l.set_title("v2 10-Model Predictive Signal (Pearson r & R²)", fontsize=11.5, pad=10)
+    ax_l.set_title(f"v2 {len(labels)}-Model Predictive Signal (Pearson r & R²)", fontsize=11.5, pad=10)
 
     gs_r = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=gs[0, 1], hspace=0.42)
     ax_cr = fig.add_subplot(gs_r[0, 0])
@@ -462,7 +469,8 @@ def plot_fig5_causal_validation(metrics: dict[str, Any]) -> None:
     before = [smd_dict[c]["before"] for c in cov_names]
     after = [smd_dict[c]["after"] for c in cov_names]
     order = np.argsort(before)
-    cov_sorted = [cov_names[i].replace("_", " ") for i in order]
+    cov_label_map = {"local_num_adv_10m": "local num adv (10 yd)"}
+    cov_sorted = [cov_label_map.get(cov_names[i], cov_names[i].replace("_", " ")) for i in order]
     b_sorted = [before[i] for i in order]
     a_sorted = [after[i] for i in order]
     y0 = np.arange(len(cov_sorted))
@@ -519,7 +527,7 @@ def plot_fig5_causal_validation(metrics: dict[str, Any]) -> None:
     ax1.grid(axis="x", linestyle="--", alpha=0.35)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.set_title("B. AIPW Off-Policy Value Evaluation\n(95% Match-Block Bootstrap CIs)", fontsize=10.8, pad=10)
+    ax1.set_title("B. Exploratory AIPW Off-Policy Value\n(95% Match-Block CIs; Static-360 Caveat)", fontsize=10.8, pad=10)
 
     # Panel C: Multi-Horizon (3s/6s/10s) & Unseen-Tournament (LOTO Euro 2024) Ablation
     ax2 = axes[2]
@@ -545,9 +553,9 @@ def plot_fig5_causal_validation(metrics: dict[str, Any]) -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.legend(frameon=False, loc="upper right", fontsize=8.5)
-    ax2.set_title("C. Robustness Across Horizons & Unseen Euro 2024\n(360 Cover Gain Holds Everywhere)", fontsize=10.8, pad=10)
+    ax2.set_title("C. Robustness Across Horizons & Unseen Euro 2024\n(Positive Point-Estimate Cover Lift Across Regimes)", fontsize=10.8, pad=10)
 
-    fig.suptitle("Causal Validity, Off-Policy Value Gains & Out-of-Tournament Generalization", fontsize=14, fontweight="bold", color=C_DARK, y=0.99)
+    fig.suptitle("Causal Covariate Balance, Exploratory Off-Policy Valuation & Out-of-Tournament Generalization", fontsize=14, fontweight="bold", color=C_DARK, y=0.99)
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     out = FIG_DIR / "fig5_causal_validation_and_generalization.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")

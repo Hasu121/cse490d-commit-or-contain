@@ -1,0 +1,192 @@
+{
+  "seed": 42,
+  "n_boot": 1000,
+  "n_test_rows": 9056,
+  "n_test_matches": 35,
+  "two_by_two": {
+    "XGB No-Cover": {
+      "overall_rmse": 0.04137257271625119,
+      "overall_mae": 0.01474283954856015,
+      "commit_rmse": 0.05116943176106223,
+      "hold_rmse": 0.03880264342367613,
+      "r2": 0.014245779966343575,
+      "pearson_r": 0.12205036189509898
+    },
+    "XGB Full": {
+      "overall_rmse": 0.04116492794144547,
+      "overall_mae": 0.014657916878326478,
+      "commit_rmse": 0.0512327448043154,
+      "hold_rmse": 0.03851153325527463,
+      "r2": 0.024115751719666845,
+      "pearson_r": 0.15819490414633636
+    },
+    "4-Outcome No-Cover": {
+      "overall_rmse": 0.041067499772450465,
+      "overall_mae": 0.014738457119225608,
+      "commit_rmse": 0.05043326552412467,
+      "hold_rmse": 0.03862353986293731,
+      "r2": 0.02872968427395939,
+      "pearson_r": 0.17170702760344278,
+      "rmse_ci95": [
+        0.0360788709890959,
+        0.046014514090745334
+      ],
+      "r2_ci95": [
+        0.007241147787003169,
+        0.04704811093939214
+      ],
+      "r_ci95": [
+        0.1016383068581507,
+        0.235493590642665
+      ]
+    },
+    "4-Outcome Full": {
+      "overall_rmse": 0.04084922517126078,
+      "overall_mae": 0.014700891235796942,
+      "commit_rmse": 0.05048060897455737,
+      "hold_rmse": 0.03832424945410876,
+      "r2": 0.039026889613493876,
+      "pearson_r": 0.20130704044684838
+    },
+    "Val-Weighted Ensemble": {
+      "overall_rmse": 0.041027268332570685,
+      "overall_mae": 0.014631911211286444,
+      "commit_rmse": 0.05099780982273574,
+      "hold_rmse": 0.03840196105056948,
+      "r2": 0.030631746171232876,
+      "pearson_r": 0.19217921856298972
+    }
+  },
+  "paired_bootstrap": {
+    "a": {
+      "A": "XGB Full",
+      "B": "XGB No-Cover",
+      "meaning": "isolated cover lift (GBDT)",
+      "dRMSE_point": 0.00020764477480571947,
+      "dRMSE_ci95": [
+        -6.963973039091699e-05,
+        0.0005046994356622133
+      ],
+      "dRMSE_p_one_sided": 0.07,
+      "dr_point": 0.03614454225123738,
+      "dr_ci95": [
+        -0.01165044604497313,
+        0.08948092326150012
+      ],
+      "dr_p_one_sided": 0.074
+    },
+    "b": {
+      "A": "4-Outcome Full",
+      "B": "4-Outcome No-Cover",
+      "meaning": "isolated cover lift (4-Outcome)",
+      "dRMSE_point": 0.00021827460118968578,
+      "dRMSE_ci95": [
+        -4.557011185183125e-05,
+        0.000479790327401265
+      ],
+      "dRMSE_p_one_sided": 0.051,
+      "dr_point": 0.029600012843405604,
+      "dr_ci95": [
+        -0.008793932020828796,
+        0.0687980409417706
+      ],
+      "dr_p_one_sided": 0.066
+    },
+    "c": {
+      "A": "4-Outcome No-Cover",
+      "B": "XGB No-Cover",
+      "meaning": "isolated decomposition lift (no cover)",
+      "dRMSE_point": 0.0003050729438007216,
+      "dRMSE_ci95": [
+        -4.634084779828444e-05,
+        0.0006898987330047294
+      ],
+      "dRMSE_p_one_sided": 0.042,
+      "dr_point": 0.0496566657083438,
+      "dr_ci95": [
+        -0.007717311131886493,
+        0.10823772698532667
+      ],
+      "dr_p_one_sided": 0.043
+    },
+    "d": {
+      "A": "4-Outcome Full",
+      "B": "XGB Full",
+      "meaning": "isolated decomposition lift (with cover)",
+      "dRMSE_point": 0.0003157027701846879,
+      "dRMSE_ci95": [
+        -2.7994532829175675e-05,
+        0.0007168585776972862
+      ],
+      "dRMSE_p_one_sided": 0.038,
+      "dr_point": 0.04311213630051203,
+      "dr_ci95": [
+        -0.00861821877963286,
+        0.10082009215152375
+      ],
+      "dr_p_one_sided": 0.055
+    },
+    "e": {
+      "A": "Val-Weighted Ensemble",
+      "B": "XGB No-Cover",
+      "meaning": "combined architecture+cover (NOT cover alone)",
+      "dRMSE_point": 0.0003453043836805017,
+      "dRMSE_ci95": [
+        0.000107454254647134,
+        0.0005982985516262003
+      ],
+      "dRMSE_p_one_sided": 0.002,
+      "dr_point": 0.07012885666789075,
+      "dr_ci95": [
+        0.023554365662296944,
+        0.12109883967823218
+      ],
+      "dr_p_one_sided": 0.002
+    },
+    "f": {
+      "A": "4-Outcome Full",
+      "B": "XGB No-Cover",
+      "meaning": "combined 4-Outcome decomp+cover (NOT cover alone)",
+      "dRMSE_point": 0.0005233475449904074,
+      "dRMSE_ci95": [
+        0.00010805833181700367,
+        0.0009325529680098352
+      ],
+      "dRMSE_p_one_sided": 0.002,
+      "dr_point": 0.07925667855174941,
+      "dr_ci95": [
+        0.02038012792244388,
+        0.13806575143499905
+      ],
+      "dr_p_one_sided": 0.005
+    }
+  },
+  "aipw_test": {
+    "Observed Defender Policy": {
+      "commit_rate": 0.18518109540636044,
+      "mean": 0.0030072847405256628,
+      "ci_low": 0.0020155597427945343,
+      "ci_high": 0.004052544952631664
+    },
+    "Always Hold": {
+      "commit_rate": 0.0,
+      "mean": 0.0036591857075543932,
+      "ci_low": 0.0026232836092116812,
+      "ci_high": 0.004765656414474557
+    },
+    "Always Commit": {
+      "commit_rate": 1.0,
+      "mean": 0.00012659247828714554,
+      "ci_low": -0.002535878451181022,
+      "ci_high": 0.00289554726086658
+    },
+    "Our Policy (Val-P80 Calibrated)": {
+      "commit_rate": 0.2137809187279152,
+      "mean": 0.0017277477712156516,
+      "ci_low": 0.00027500903318764436,
+      "ci_high": 0.0034565284102651647
+    }
+  },
+  "aipw_warning": "Always Commit (+0.00013) scores LOWER than Val-P80 (+0.00173). Since blanket tackling is not a plausible optimal policy, this signals residual unobserved confounding (missing 25 Hz closing speed / heavy-touch kinematics in static 360 frames) and propensity extrapolation. AIPW results are therefore EXPLORATORY, not a proven real-world threat reduction.",
+  "logo_note_session7": "Dropping Core Teammate Cover group changed XGB Full r 0.1582 -> 0.1652 (overlap with local superiority & momentum/closing)."
+}

@@ -93,7 +93,7 @@ LOGO_GROUPS: dict[str, list[str]] = {
     ],
     "Passing-Lane Obstruction": ["n_blocked_pass_lanes", "frac_blocked_pass_lanes"],
     "Compactness & Defensive Line": ["def_compactness_std", "def_line_depth_x", "presser_ahead_of_line"],
-    "Local 10m/15m Superiority": ["local_def_10m", "local_att_10m", "local_num_adv_10m", "local_def_15m", "att_forward_space"],
+    "Local 10yd/15yd Superiority": ["local_def_10m", "local_att_10m", "local_num_adv_10m", "local_def_15m", "att_forward_space"],
     "Visibility & Global Counts": [
         "n_def_visible", "n_att_visible", "num_advantage",
         "n_open_attackers", "nearest_att_option_dist", "visible_area_sqm",
@@ -477,7 +477,7 @@ def plot_fig6_scientific_validation(loto_rows: list[dict[str, Any]], sens_data: 
 
     # Left panel: 4-Tournament Zero-Leakage LOTO
     ax0 = axes[0]
-    t_labels = [f"{r['tournament']}\n({r['n_matches']}m, {r['n_rows']:,})" for r in loto_rows]
+    t_labels = [f"{r['tournament']}\n({r['n_matches']} matches, {r['n_rows']:,})" for r in loto_rows]
     r_noc = [r["xgb_nocover"]["pearson_r"] for r in loto_rows]
     r_ful = [r["xgb_full"]["pearson_r"] for r in loto_rows]
     r_4ot = [r["decomp_4out"]["pearson_r"] for r in loto_rows]
@@ -547,7 +547,7 @@ def plot_fig6_scientific_validation(loto_rows: list[dict[str, Any]], sens_data: 
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.legend(frameon=False, loc="lower right", fontsize=8.3)
-    ax1.set_title("B. Unobserved Confounding Sensitivity (Tipping-Point Stress Test)\nPolicy Remains Superior Across Entire [0, 0.005] Stress Grid", pad=10)
+    ax1.set_title("B. Exploratory AIPW Confounding Sensitivity (Tipping-Point Test)\nVal-P80 Sensitivity Under Added Commit Bias [0, 0.010]", pad=10)
 
     fig.suptitle("Session 7 Final Scientific Validation: Out-of-Tournament Generalization & Causal Robustness", fontsize=13.8, fontweight="bold", color=C_DARK, y=0.99)
     plt.tight_layout(rect=[0, 0, 1, 0.94])

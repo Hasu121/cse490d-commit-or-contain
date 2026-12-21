@@ -48,10 +48,10 @@ plt.rcParams.update(
 )
 
 TABLE1_FEATURES = [
-    ("ball_dist_to_def_goal", "Ball dist. to goal (m)"),
-    ("dist_presser_to_ball", "Presser-to-ball dist. (m)"),
+    ("ball_dist_to_def_goal", "Ball dist. to goal (yd)"),
+    ("dist_presser_to_ball", "Presser-to-ball dist. (yd)"),
     ("n_cover_goal_side", "Goal-side cover count"),
-    ("local_num_adv_10m", "Local 10m num. adv."),
+    ("local_num_adv_10m", "Local 10 yd num. adv."),
     ("frac_blocked_pass_lanes", "Blocked pass-lane frac."),
 ]
 
@@ -146,7 +146,7 @@ def make_eda_pitch_map(df: pd.DataFrame, preview_dir: Path | None = None) -> Pat
 
 
 def make_eda_cover_outcome(df: pd.DataFrame, preview_dir: Path | None = None) -> Path:
-    """Two-panel poster-native EDA chart: Goal-Side Cover & Local 10m Superiority vs Commit% & delta_epv."""
+    """Two-panel poster-native EDA chart: Goal-Side Cover & Local 10 yd Superiority vs Commit% & delta_epv."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(WIDTH, 4.15))
     fig.subplots_adjust(left=0.075, right=0.935, bottom=0.23, top=0.80, wspace=0.34)
 
@@ -188,7 +188,7 @@ def make_eda_cover_outcome(df: pd.DataFrame, preview_dir: Path | None = None) ->
         ax1_r.spines[side].set_visible(False)
     ax1.set_title("By goal-side cover count", loc="left", fontsize=18.5, pad=10)
 
-    # Panel B: Local 10m numerical superiority (< 0, 0, >= +1)
+    # Panel B: Local 10 yd numerical superiority (< 0, 0, >= +1)
     loc_masks = [
         ("Outnum.\n($< 0$)", df["local_num_adv_10m"] < 0),
         ("Even\n($0$)", df["local_num_adv_10m"] == 0),
@@ -224,7 +224,7 @@ def make_eda_cover_outcome(df: pd.DataFrame, preview_dir: Path | None = None) ->
     ax2_r.tick_params(length=0, pad=4)
     for side in ("top", "left", "bottom", "right"):
         ax2_r.spines[side].set_visible(False)
-    ax2.set_title("By local 10m numerical advantage", loc="left", fontsize=18.5, pad=10)
+    ax2.set_title("By local 10 yd numerical advantage", loc="left", fontsize=18.5, pad=10)
 
     # Shared compact legend at top
     h1, _ = ax1.get_legend_handles_labels()

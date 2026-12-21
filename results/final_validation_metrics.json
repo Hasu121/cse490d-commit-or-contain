@@ -1,0 +1,519 @@
+{
+  "seed": 42,
+  "loto_4_tournaments_zero_leakage": [
+    {
+      "tournament": "UEFA Euro 2020",
+      "n_matches": 51,
+      "n_rows": 13990,
+      "fold_xt_max": 0.25744584412789784,
+      "xgb_nocover": {
+        "rmse": 0.041308985926973685,
+        "r2": 0.010482549667358398,
+        "pearson_r": 0.10284541547298431
+      },
+      "xgb_full": {
+        "rmse": 0.04116386351009685,
+        "r2": 0.017422854900360107,
+        "pearson_r": 0.13201367855072021
+      },
+      "decomp_4out": {
+        "rmse": 0.04102436892084658,
+        "r2": 0.02407097816467285,
+        "pearson_r": 0.15774980187416077
+      },
+      "rel_r_lift_full_pct": 28.361267192700378,
+      "rel_r_lift_4out_pct": 53.38535135345812
+    },
+    {
+      "tournament": "FIFA World Cup 2022",
+      "n_matches": 64,
+      "n_rows": 14493,
+      "fold_xt_max": 0.24547807398010862,
+      "xgb_nocover": {
+        "rmse": 0.03788447895542398,
+        "r2": 0.007355988025665283,
+        "pearson_r": 0.10233017057180405
+      },
+      "xgb_full": {
+        "rmse": 0.03777022515260285,
+        "r2": 0.013334274291992188,
+        "pearson_r": 0.11677120625972748
+      },
+      "decomp_4out": {
+        "rmse": 0.037527163795086575,
+        "r2": 0.025992274284362793,
+        "pearson_r": 0.16406157612800598
+      },
+      "rel_r_lift_full_pct": 14.112197416684946,
+      "rel_r_lift_4out_pct": 60.32571353224281
+    },
+    {
+      "tournament": "Women's World Cup 2023",
+      "n_matches": 64,
+      "n_rows": 22063,
+      "fold_xt_max": 0.26359864401822586,
+      "xgb_nocover": {
+        "rmse": 0.04166817833100415,
+        "r2": 0.014527857303619385,
+        "pearson_r": 0.12132634222507477
+      },
+      "xgb_full": {
+        "rmse": 0.04159987377939009,
+        "r2": 0.01775604486465454,
+        "pearson_r": 0.14193540811538696
+      },
+      "decomp_4out": {
+        "rmse": 0.041530859834235455,
+        "r2": 0.021012425422668457,
+        "pearson_r": 0.14647844433784485
+      },
+      "rel_r_lift_full_pct": 16.986472609616744,
+      "rel_r_lift_4out_pct": 20.730948985596175
+    },
+    {
+      "tournament": "UEFA Euro 2024",
+      "n_matches": 51,
+      "n_rows": 12969,
+      "fold_xt_max": 0.2624624307744099,
+      "xgb_nocover": {
+        "rmse": 0.03968571821055911,
+        "r2": 0.012414991855621338,
+        "pearson_r": 0.11407580971717834
+      },
+      "xgb_full": {
+        "rmse": 0.0394969046352617,
+        "r2": 0.021789968013763428,
+        "pearson_r": 0.15013301372528076
+      },
+      "decomp_4out": {
+        "rmse": 0.03945252788677267,
+        "r2": 0.023986876010894775,
+        "pearson_r": 0.1572675108909607
+      },
+      "rel_r_lift_full_pct": 31.6081070101514,
+      "rel_r_lift_4out_pct": 37.862278848482504
+    }
+  ],
+  "feature_importance": {
+    "top15_xgb_gain": [
+      {
+        "feature": "role_CDM",
+        "norm_gain": 0.04731502669968844
+      },
+      {
+        "feature": "visible_area_sqm",
+        "norm_gain": 0.04295511810114726
+      },
+      {
+        "feature": "prev_dy",
+        "norm_gain": 0.03922856435797106
+      },
+      {
+        "feature": "cover_density_per_1000sqm",
+        "norm_gain": 0.03560546672997373
+      },
+      {
+        "feature": "nearest_cover_x_diff",
+        "norm_gain": 0.032459045256630875
+      },
+      {
+        "feature": "zone_wide",
+        "norm_gain": 0.031954471414889093
+      },
+      {
+        "feature": "def_compactness_std",
+        "norm_gain": 0.031171672746219653
+      },
+      {
+        "feature": "role_CB",
+        "norm_gain": 0.030148009597414753
+      },
+      {
+        "feature": "local_def_10m",
+        "norm_gain": 0.029040300301996252
+      },
+      {
+        "feature": "presser_ahead_of_line",
+        "norm_gain": 0.028946945709128258
+      },
+      {
+        "feature": "epv_before",
+        "norm_gain": 0.02724678524934461
+      },
+      {
+        "feature": "zone_half_space",
+        "norm_gain": 0.026951604327603917
+      },
+      {
+        "feature": "ball_dist_to_touchline",
+        "norm_gain": 0.026033662874877957
+      },
+      {
+        "feature": "dist_presser_to_goal_line_ray",
+        "norm_gain": 0.024953378109622473
+      },
+      {
+        "feature": "ball_y",
+        "norm_gain": 0.02481897184716849
+      }
+    ],
+    "top15_test_permutation_rmse": [
+      {
+        "feature": "ball_dist_to_def_goal",
+        "perm_drmse": 0.0003453059891010274
+      },
+      {
+        "feature": "epv_before",
+        "perm_drmse": 0.0001778606008222869
+      },
+      {
+        "feature": "n_att_visible",
+        "perm_drmse": 9.9554505119466e-05
+      },
+      {
+        "feature": "att_forward_space",
+        "perm_drmse": 9.561910332284151e-05
+      },
+      {
+        "feature": "prev_dx",
+        "perm_drmse": 6.760536975010667e-05
+      },
+      {
+        "feature": "prev_speed_proxy",
+        "perm_drmse": 4.542208674584991e-05
+      },
+      {
+        "feature": "n_def_visible",
+        "perm_drmse": 3.126627615649136e-05
+      },
+      {
+        "feature": "presser_x",
+        "perm_drmse": 2.6515154878539728e-05
+      },
+      {
+        "feature": "presser_ahead_of_line",
+        "perm_drmse": 2.3427249589080822e-05
+      },
+      {
+        "feature": "n_cover_goal_side",
+        "perm_drmse": 2.1518145512487706e-05
+      },
+      {
+        "feature": "def_compactness_std",
+        "perm_drmse": 2.0477965901501137e-05
+      },
+      {
+        "feature": "ball_dist_to_touchline",
+        "perm_drmse": 1.8259472089687813e-05
+      },
+      {
+        "feature": "ball_x",
+        "perm_drmse": 1.797337311876396e-05
+      },
+      {
+        "feature": "def_line_depth_x",
+        "perm_drmse": 1.5223743901156273e-05
+      },
+      {
+        "feature": "def_score_diff",
+        "perm_drmse": 1.233662329298696e-05
+      }
+    ]
+  },
+  "logo_feature_group_ablation": {
+    "full_52col_baseline": {
+      "rmse": 0.04116492686013054,
+      "r2": 0.024115800857543945,
+      "pearson_r": 0.158194899559021
+    },
+    "groups": [
+      {
+        "group": "Game State",
+        "n_cols": 5,
+        "rmse": 0.04107102416372339,
+        "rmse_degradation": -9.390269640715404e-05,
+        "pearson_r": 0.17540964484214783,
+        "r_degradation": -0.01721474528312683
+      },
+      {
+        "group": "Momentum & Closing",
+        "n_cols": 5,
+        "rmse": 0.041225242561357026,
+        "rmse_degradation": 6.0315701226484886e-05,
+        "pearson_r": 0.14868375658988953,
+        "r_degradation": 0.00951114296913147
+      },
+      {
+        "group": "Core Teammate Cover",
+        "n_cols": 6,
+        "rmse": 0.04112269838493924,
+        "rmse_degradation": -4.2228475191301296e-05,
+        "pearson_r": 0.16518831253051758,
+        "r_degradation": -0.006993412971496582
+      },
+      {
+        "group": "Passing-Lane Obstruction",
+        "n_cols": 2,
+        "rmse": 0.041159957725427715,
+        "rmse_degradation": -4.969134702825784e-06,
+        "pearson_r": 0.15960456430912018,
+        "r_degradation": -0.0014096647500991821
+      },
+      {
+        "group": "Compactness & Defensive Line",
+        "n_cols": 3,
+        "rmse": 0.041105399203039995,
+        "rmse_degradation": -5.952765709054536e-05,
+        "pearson_r": 0.16891375184059143,
+        "r_degradation": -0.010718852281570435
+      },
+      {
+        "group": "Local 10m/15m Superiority",
+        "n_cols": 5,
+        "rmse": 0.04120818983201838,
+        "rmse_degradation": 4.3262971887836343e-05,
+        "pearson_r": 0.15043073892593384,
+        "r_degradation": 0.007764160633087158
+      },
+      {
+        "group": "Visibility & Global Counts",
+        "n_cols": 6,
+        "rmse": 0.041106257325695665,
+        "rmse_degradation": -5.86695344348756e-05,
+        "pearson_r": 0.16730357706546783,
+        "r_degradation": -0.009108677506446838
+      }
+    ]
+  },
+  "ddq_stability_5x5": {
+    "n_eligible_test_defenders_ge15": 127,
+    "estimators": [
+      "4-Outcome Decomp",
+      "Val-Weighted Ens",
+      "XGB Full",
+      "Hybrid GAT+XGB",
+      "R-Learner"
+    ],
+    "spearman_rho_matrix": [
+      [
+        0.9999999999999998,
+        0.5390478533933257,
+        0.31329091676040494,
+        0.3216336239220097,
+        0.4123722815898012
+      ],
+      [
+        0.5390478533933257,
+        0.9999999999999998,
+        0.8735177634045744,
+        0.7732119422572178,
+        0.5707431102362204
+      ],
+      [
+        0.31329091676040494,
+        0.8735177634045744,
+        0.9999999999999998,
+        0.6968445350581177,
+        0.5444905324334457
+      ],
+      [
+        0.3216336239220097,
+        0.7732119422572178,
+        0.6968445350581177,
+        0.9999999999999998,
+        0.4695467754030746
+      ],
+      [
+        0.4123722815898012,
+        0.5707431102362204,
+        0.5444905324334457,
+        0.4695467754030746,
+        0.9999999999999998
+      ]
+    ],
+    "kendall_tau_matrix": [
+      [
+        0.9999999999999999,
+        0.3853268341457317,
+        0.21484814398200225,
+        0.22134733158355202,
+        0.28533933258342703
+      ],
+      [
+        0.3853268341457317,
+        0.9999999999999999,
+        0.7030371203599549,
+        0.5800524934383202,
+        0.40407449068866386
+      ],
+      [
+        0.21484814398200225,
+        0.7030371203599549,
+        0.9999999999999999,
+        0.513060867391576,
+        0.3840769903762029
+      ],
+      [
+        0.22134733158355202,
+        0.5800524934383202,
+        0.513060867391576,
+        0.9999999999999999,
+        0.3330833645794275
+      ],
+      [
+        0.28533933258342703,
+        0.40407449068866386,
+        0.3840769903762029,
+        0.3330833645794275,
+        0.9999999999999999
+      ]
+    ],
+    "mean_pairwise_spearman_rho": 0.5514699334458192,
+    "mean_pairwise_kendall_tau": 0.4024246969128858
+  },
+  "confounding_sensitivity": {
+    "delta_epv_6s_test_sd": 0.041670451441527805,
+    "observed_defenders_aipw": 0.0030072847405256628,
+    "always_hold_aipw": 0.0036591857075543932,
+    "base_policy_aipw": 0.0017277477712156516,
+    "policy_commit_rate": 0.2137809187279152,
+    "counterfactual_commit_rate": 0.1709363957597173,
+    "tipping_point_vs_observed": 0.005985272104375754,
+    "tipping_pct_sd_vs_observed": 14.363348361546596,
+    "tipping_point_vs_always_hold": 0.009034660098906841,
+    "tipping_pct_sd_vs_hold": 21.681214832971808,
+    "tipping_point_cf_only_vs_observed": 0.007485456585317482,
+    "tipping_point_cf_only_vs_hold": 0.011299161467366696,
+    "grid_0_to_005": [
+      {
+        "delta_confound": 0.0,
+        "pct_of_sd": 0.0,
+        "policy_aipw_full_shift": 0.0017277477712156516,
+        "policy_aipw_cf_only": 0.0017277477712156516,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.0005,
+        "pct_of_sd": 1.1998910083842087,
+        "policy_aipw_full_shift": 0.0018346382305796092,
+        "policy_aipw_cf_only": 0.0018132159690955104,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.001,
+        "pct_of_sd": 2.3997820167684174,
+        "policy_aipw_full_shift": 0.0019415286899435668,
+        "policy_aipw_cf_only": 0.001898684166975369,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.0015,
+        "pct_of_sd": 3.5996730251526263,
+        "policy_aipw_full_shift": 0.0020484191493075244,
+        "policy_aipw_cf_only": 0.0019841523648552275,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.002,
+        "pct_of_sd": 4.799564033536835,
+        "policy_aipw_full_shift": 0.002155309608671482,
+        "policy_aipw_cf_only": 0.0020696205627350863,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.0025,
+        "pct_of_sd": 5.999455041921044,
+        "policy_aipw_full_shift": 0.0022622000680354395,
+        "policy_aipw_cf_only": 0.002155088760614945,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.003,
+        "pct_of_sd": 7.199346050305253,
+        "policy_aipw_full_shift": 0.002369090527399397,
+        "policy_aipw_cf_only": 0.002240556958494804,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.0035,
+        "pct_of_sd": 8.399237058689462,
+        "policy_aipw_full_shift": 0.0024759809867633546,
+        "policy_aipw_cf_only": 0.002326025156374662,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.004,
+        "pct_of_sd": 9.59912806707367,
+        "policy_aipw_full_shift": 0.0025828714461273126,
+        "policy_aipw_cf_only": 0.002411493354254521,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.0045,
+        "pct_of_sd": 10.799019075457878,
+        "policy_aipw_full_shift": 0.00268976190549127,
+        "policy_aipw_cf_only": 0.0024969615521343797,
+        "beats_observed": true,
+        "beats_always_hold": true
+      },
+      {
+        "delta_confound": 0.005,
+        "pct_of_sd": 11.998910083842087,
+        "policy_aipw_full_shift": 0.002796652364855228,
+        "policy_aipw_cf_only": 0.002582429750014238,
+        "beats_observed": true,
+        "beats_always_hold": true
+      }
+    ],
+    "plot_deltas": [
+      0.0,
+      0.001,
+      0.002,
+      0.003,
+      0.004,
+      0.005,
+      0.006,
+      0.007,
+      0.008,
+      0.009,
+      0.01
+    ],
+    "plot_policy_aipw_full_shift": [
+      0.0017277477712156516,
+      0.0019415286899435668,
+      0.002155309608671482,
+      0.002369090527399397,
+      0.0025828714461273126,
+      0.002796652364855228,
+      0.003010433283583143,
+      0.003224214202311058,
+      0.0034379951210389732,
+      0.0036517760397668884,
+      0.0038655569584948035
+    ],
+    "plot_policy_aipw_cf_only": [
+      0.0017277477712156516,
+      0.001898684166975369,
+      0.0020696205627350863,
+      0.002240556958494804,
+      0.002411493354254521,
+      0.002582429750014238,
+      0.0027533661457739556,
+      0.002924302541533673,
+      0.00309523893729339,
+      0.0032661753330531073,
+      0.003437111728812825
+    ]
+  },
+  "manual_audit_sample_rows": 30,
+  "runtime_seconds": 45.42
+}

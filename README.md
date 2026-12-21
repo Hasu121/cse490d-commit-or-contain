@@ -100,6 +100,13 @@ python src/4_evaluate_and_plot.py
 ### 5. Causal Validity (IPW Love Plot), AIPW Off-Policy Value & Generalization
 ![Causal Validation and Generalization](results/figures/fig5_causal_validation_and_generalization.png)
 
+### 6. Session 7: Final Scientific Validation (Zero-Leakage 4-Tournament LOTO & Confounding Stress Test)
+- **4/4 Unseen-Tournament Generalization (Fresh 3-Tournament xT Refitted Per Fold):** `4-Outcome Decomposed` outperforms `XGB No-Cover` on every single held-out tournament — `UEFA Euro 2020` (`+53.4%` rel. r), `FIFA World Cup 2022` (`+60.3%`), `Women's World Cup 2023` (`+20.7%`), and `UEFA Euro 2024` (`+37.9%`).
+- **DDQ Cross-Model Stability & Confounding Robustness:** Mean pairwise Spearman $\rho = 0.5515$ across 5 distinct model families (`127` test defenders); AIPW off-policy advantage over Observed Defenders persists up to **`delta* = 0.00599` (`14.36%` of `delta_epv` SD)** under conservative hidden confounding (`0.00903` / `21.68%` SD vs. Always Hold).
+- **Reproducible Validation & Manual Audit:** Run `python src/5_final_validation.py` to reproduce all Session 7 checks and `results/manual_label_audit_sample.csv` (`30` stratified match clips).
+
+![Final Scientific Validation](results/figures/fig6_scientific_validation.png)
+
 ---
 
 ## Data Attribution & References

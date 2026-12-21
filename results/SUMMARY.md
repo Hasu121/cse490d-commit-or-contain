@@ -74,3 +74,18 @@
 ## 6. Honest Limitations & Future Work
 - **Static 360 Snapshots vs. 25Hz Tracking:** StatsBomb 360 lacks continuous player velocities and body orientation; we approximate closing kinematics via `presser_closing_cos` and preceding `Carry`/`Pass` momentum. Future validation on 25Hz optical tracking (SkillCorner / IDSSE) can directly incorporate closing speed and hip angle.
 - **Unobserved Confounding in Extrapolated `Always Commit`:** While stabilized IPW balances observed covariates (`mean |SMD| = 0.0349`), extrapolating `100%` Commit to low-propensity states still faces unmeasured touch-quality selection; therefore, budget-matched `Val-P80` policies (`~21%` commit rate) provide the most credible comparison against observed defenders (`18.5%`).
+
+---
+
+## 7. Session 7: Final Scientific Validation (`src/5_final_validation.py`)
+- **Zero-Leakage 4-Tournament LOTO (Fresh 3-Tournament xT Refitted Per Fold):**
+  | Held-Out Tournament | Matches | Rows | No-Cover RMSE / r | XGB Full RMSE / r | 4-Outcome RMSE / r | 4-Out Rel. r Lift |
+  |---|---:|---:|---:|---:|---:|---:|
+  | UEFA Euro 2020 | 51 | 13,990 | `0.04131` / `0.1028` | `0.04116` / `0.1320` | **`0.04102` / `0.1577`** | **`+53.4%`** |
+  | FIFA World Cup 2022 | 64 | 14,493 | `0.03788` / `0.1023` | `0.03777` / `0.1168` | **`0.03753` / `0.1641`** | **`+60.3%`** |
+  | Women's World Cup 2023 | 64 | 22,063 | `0.04167` / `0.1213` | `0.04160` / `0.1419` | **`0.04153` / `0.1465`** | **`+20.7%`** |
+  | UEFA Euro 2024 | 51 | 12,969 | `0.03969` / `0.1141` | `0.03950` / `0.1501` | **`0.03945` / `0.1573`** | **`+37.9%`** |
+- **Feature Importance & LOGO Ablation:** Top test permutation drivers are `ball_dist_to_def_goal`, `epv_before`, `n_att_visible`, `att_forward_space`, and `prev_dx`. In 7-group LOGO ablation, **Momentum & Closing** (`dRMSE = +0.000060`, `dr = -0.0095`) and **Local 10m/15m Superiority** (`dRMSE = +0.000043`, `dr = -0.0078`) carry the largest non-redundant single-group signal while collinear 360 cover subsets partially substitute for one another when dropped individually.
+- **DDQ Ranking Stability (`127` Test Defenders, `n >= 15`):** Across 5 distinct model families (`4-Outcome Decomposed`, `Val-Weighted Ensemble`, `XGB Full`, `Hybrid GAT+XGB`, `R-Learner`), pairwise EB-DDQ rankings achieve mean **Spearman $\rho = 0.5515$** (up to `0.8735` between Ensemble & XGB Full, `0.7732` Ensemble & Hybrid GAT+XGB) and mean **Kendall $\tau = 0.4024$**.
+- **Unobserved Confounding Sensitivity (Tipping-Point Stress Test):** `Our Val-P80 Policy` (`21.38%` commit) beats both `Observed Defenders` (`+0.00301`) and `Always Hold` (`+0.00366`) across the **entire `[0.0000, 0.0050]` stress grid**. Under the conservative full-commit shift, it requires hidden bias **`delta* = 0.00599` (`14.36%` of `delta_epv` SD)** to lose to Observed Defenders (`0.00749` / `17.96%` SD counterfactual-only) and **`delta* = 0.00903` (`21.68%` of SD)** to lose to Always Hold (`0.01130` / `27.12%` SD counterfactual-only).
+- **Manual Footage Verification:** Exported `30` stratified clips (`5` per stratum × `6` Commit/Hold outcome strata) to `results/manual_label_audit_sample.csv` for teammate video cross-checking.

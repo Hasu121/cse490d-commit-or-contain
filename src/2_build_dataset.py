@@ -1,12 +1,12 @@
-"""Session 2: Ground-Truth Labeling, Train-Only 16x12 xT/EPV Target,
-Tabular Spatial+Cover Feature Engineering, and PyTorch Geometric Graph Builder.
+"""Session 5 (v2): Strict Presser Attribution, Multi-Horizon Ground-Truth Targets,
+Rich 360 Tactical Features, and Enriched PyTorch Geometric Graph Builder.
 
 Reads raw StatsBomb 360 data from data/raw/statsbomb_360/ and generates:
-  - data/processed/splits.json
-  - results/xt_grid.npy
+  - data/processed/splits.json       (161 train / 34 val / 35 test, seed=42)
+  - results/xt_grid.npy              (train-only 16x12 Karun Singh xT grid)
   - results/xt_grid_summary.json
-  - data/processed/engagements.parquet
-  - data/processed/graphs.pt
+  - data/processed/engagements.parquet (outfield engagements, strict presser labels, 3s/6s/10s targets)
+  - data/processed/graphs.pt           (10-d node features, 6-d edge features, 1-to-1 aligned)
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ import math
 import random
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -53,29 +52,16 @@ XT_NX = 16
 XT_NY = 12
 
 SPLIT_TO_ID = {"train": 0, "val": 1, "test": 2}
+COS_45_DEG = math.sqrt(2.0) / 2.0
 
 WON_DUEL_OUTCOMES = {"Won", "Success", "Success In Play", "Success Out"}
 WON_INTERCEPTION_OUTCOMES = {"Won", "Success", "Success In Play", "Success Out"}
 SET_PIECE_PASS_TYPES = {"Corner", "Free Kick", "Goal Kick", "Kick Off", "Throw-in"}
 SET_PIECE_SHOT_TYPES = {"Penalty", "Free Kick", "Corner"}
 
-COVER_FEATURE_COLS = [
-    "n_def_visible",
-    "n_att_visible",
-    "num_advantage",
-    "n_cover_goal_side",
-    "nearest_cover_dist",
-    "has_cover_goal_side",
-    "nearest_cover_x_diff",
-    "cover_in_goal_corridor",
-    "n_open_attackers",
-    "nearest_att_option_dist",
-    "visible_area_sqm",
-]
-
 
 # ---------------------------------------------------------------------------
-# Defensive JSON Loading & Helpers
+# Defensive JSON Loading & Geometry Helpers
 # ---------------------------------------------------------------------------
 def safe_load_json(path: Path) -> Any | None:
     try:
@@ -96,11 +82,7 @@ def parse_timestamp_sec(ts: str | None) -> float:
 
 
 def flip_to_attack_right(x: float, y: float) -> tuple[float, float]:
-    """Convert defending-team Pressure frame into attacking-right frame.
-
-    Attacking team attacks toward (120, 40), which is the goal defended
-    by the pressing team.
-    """
+    """Convert defending-team Pressure frame into attacking-right frame (defended goal at (120, 40))."""
     return (PITCH_X - float(x), PITCH_Y - float(y))
 
 
@@ -166,6 +148,26 @@ def shoelace_area(flat_coords: list[float] | None) -> float:
     return float(0.5 * abs(np.dot(xs, np.roll(ys, -1)) - np.dot(ys, np.roll(xs, -1))))
 
 
+def point_to_segment_perp_dist(
+    px: float,
+    py: float,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+) -> tuple[float, float]:
+    """Return (perpendicular_distance, projection_t) from (px, py) to segment (x1, y1)->(x2, y2)."""
+    vx = x2 - x1
+    vy = y2 - y1
+    seg_len_sq = vx * vx + vy * vy
+    if seg_len_sq < 1e-6:
+        return (math.hypot(px - x1, py - y1), 0.0)
+    t = ((px - x1) * vx + (py - y1) * vy) / seg_len_sq
+    proj_x = x1 + t * vx
+    proj_y = y1 + t * vy
+    return (math.hypot(px - proj_x, py - proj_y), t)
+
+
 def point_in_goal_corridor(
     px: float,
     py: float,
@@ -173,26 +175,12 @@ def point_in_goal_corridor(
     by: float,
     half_width: float = 6.0,
 ) -> bool:
-    """True if defender (px, py) lies between ball (bx, by) and defended goal (120, 40)
-    within perpendicular corridor half_width (meters)."""
-    vx = DEF_GOAL_X - bx
-    vy = DEF_GOAL_Y - by
-    seg_len_sq = vx * vx + vy * vy
-    if seg_len_sq < 1e-6:
-        return False
-    wx = px - bx
-    wy = py - by
-    t = (wx * vx + wy * vy) / seg_len_sq
-    if t <= 0.0 or t > 1.0:
-        return False
-    proj_x = bx + t * vx
-    proj_y = by + t * vy
-    perp_dist = math.hypot(px - proj_x, py - proj_y)
-    return perp_dist <= half_width
+    perp_dist, t = point_to_segment_perp_dist(px, py, bx, by, DEF_GOAL_X, DEF_GOAL_Y)
+    return (0.0 < t <= 1.0) and (perp_dist <= half_width)
 
 
 # ---------------------------------------------------------------------------
-# Step 1: Match-Grouped Split (70 / 15 / 15 stratified by competition)
+# Step 1: Match-Grouped Split (70 / 15 / 15 stratified by competition, seed=42)
 # ---------------------------------------------------------------------------
 def build_match_splits() -> tuple[dict[int, dict[str, Any]], dict[int, str]]:
     match_meta: dict[int, dict[str, Any]] = {}
@@ -268,7 +256,7 @@ def build_match_splits() -> tuple[dict[int, dict[str, Any]], dict[int, str]]:
 
 
 # ---------------------------------------------------------------------------
-# Step 3: Train-Only 16x12 Karun Singh Expected Threat (xT) Grid
+# Step 2: Train-Only 16x12 Karun Singh Expected Threat (xT) Grid
 # ---------------------------------------------------------------------------
 def fit_train_only_xt(train_match_ids: list[int]) -> tuple[np.ndarray, dict[str, Any]]:
     shot_counts = np.zeros((XT_NY, XT_NX), dtype=np.float64)
@@ -337,7 +325,6 @@ def fit_train_only_xt(train_match_ids: list[int]) -> tuple[np.ndarray, dict[str,
     n_iter = 0
     max_diff = 0.0
     for it in range(1, 51):
-        # Expected value of moving from (y, x)
         move_val = np.tensordot(T, xt, axes=([2, 3], [0, 1]))
         xt_next = p_shot * g_val + p_move * move_val
         max_diff = float(np.max(np.abs(xt_next - xt)))
@@ -381,7 +368,7 @@ def lookup_xt(xt_grid: np.ndarray, x: float, y: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Step 4-6: Per-Match Engagement Extraction, Features, Labels & Graphs
+# Event Stream Helpers (Game State, Ball Carrier, Momentum, Strict Attribution)
 # ---------------------------------------------------------------------------
 def get_event_end_or_start_loc(ev: dict[str, Any]) -> tuple[float, float] | None:
     etype = (ev.get("type") or {}).get("name")
@@ -399,6 +386,28 @@ def get_event_end_or_start_loc(ev: dict[str, Any]) -> tuple[float, float] | None
     return None
 
 
+def compute_chronological_scores(events: list[dict[str, Any]]) -> list[dict[str, int]]:
+    """Return list of {team_name: goals_prior_to_event} for every event index."""
+    scores: dict[str, int] = {}
+    snapshots: list[dict[str, int]] = []
+    for ev in events:
+        snapshots.append(dict(scores))
+        if int(ev.get("period") or 1) >= 5:
+            # Penalty shootout goals do not change open-play score state
+            continue
+        etype = (ev.get("type") or {}).get("name")
+        team_name = (ev.get("team") or {}).get("name")
+        if not team_name:
+            continue
+        if etype == "Shot":
+            outcome = ((ev.get("shot") or {}).get("outcome") or {}).get("name")
+            if outcome == "Goal":
+                scores[team_name] = scores.get(team_name, 0) + 1
+        elif etype == "Own Goal For":
+            scores[team_name] = scores.get(team_name, 0) + 1
+    return snapshots
+
+
 def find_ball_carrier_pos(
     events: list[dict[str, Any]],
     ev_times: list[float],
@@ -407,14 +416,9 @@ def find_ball_carrier_pos(
     presser_pos: tuple[float, float],
     att_players_xy: list[tuple[int, float, float]],
 ) -> tuple[float, float, int]:
-    """Locate the attacking ball-carrier in attacking-right coordinates.
-
-    Returns (ball_x, ball_y, matched_att_node_idx_or_minus1).
-    """
     period = events[idx].get("period")
     t0 = ev_times[idx]
 
-    # Search nearby attacking event (within 1.5s, +/-3 events) for reference ball position
     ref_ball: tuple[float, float] | None = None
     best_dt = 999.0
     for offset in (0, -1, 1, -2, 2, -3, 3):
@@ -431,7 +435,10 @@ def find_ball_carrier_pos(
         if team_j == defending_team:
             continue
         etype_j = (ej.get("type") or {}).get("name")
-        if etype_j not in {"Carry", "Ball Receipt*", "Pass", "Dribble", "Ball Recovery", "Shot", "Dispossessed", "Miscontrol"}:
+        if etype_j not in {
+            "Carry", "Ball Receipt*", "Pass", "Dribble",
+            "Ball Recovery", "Shot", "Dispossessed", "Miscontrol",
+        }:
             continue
         loc_j = ej.get("location")
         if loc_j and len(loc_j) >= 2 and dt < best_dt:
@@ -450,10 +457,8 @@ def find_ball_carrier_pos(
                 best_dist = d
                 best_node = node_idx
                 best_xy = (ax, ay)
-        # If reference attacking event is close to the visible attacker, snap to that player node
         if ref_ball is None or best_dist <= 8.0:
             return (best_xy[0], best_xy[1], best_node)
-        # Otherwise ball-carrier was likely occluded; use ref_ball and append a node
         return (ref_ball[0], ref_ball[1], -1)
 
     if ref_ball is not None:
@@ -467,7 +472,6 @@ def compute_momentum(
     idx: int,
     defending_team: str,
 ) -> tuple[float, float, float, int]:
-    """Approximated momentum from immediately preceding attacking Carry or Pass within 3.0s."""
     period = events[idx].get("period")
     t0 = ev_times[idx]
     for j in range(idx - 1, max(-1, idx - 12), -1):
@@ -498,21 +502,29 @@ def compute_momentum(
     return (0.0, 0.0, 0.0, 0)
 
 
-def label_action_and_commit_won(
+def label_strict_presser_action(
     events: list[dict[str, Any]],
     ev_times: list[float],
     idx: int,
     defending_team: str,
     presser_id: int | None,
-) -> tuple[int, int]:
-    """Look ahead <= 2.0s AND <= 4 events in same period for Commit vs Hold."""
+) -> tuple[int, int, int]:
+    """Strict Presser-Specific Action Attribution within <= 2.0s AND <= 4 events.
+
+    Returns (action, commit_won, team_other_commit):
+      - action = 1 ONLY if the EXACT SAME pressing player (ev.player.id == pressure.player.id)
+        executes Duel(Tackle), Dribbled Past, or Foul Committed.
+      - team_other_commit = 1 if a DIFFERENT defending teammate executes one of those
+        events within the same window.
+      - commit_won = 1 if presser won Duel(Tackle), 0 if lost/Dribbled Past/Foul Committed, -1 if Hold.
+    """
     period = events[idx].get("period")
     t0 = ev_times[idx]
 
     presser_commits: list[tuple[str, str | None]] = []
-    team_commits: list[tuple[str, str | None]] = []
+    team_other_commit = 0
 
-    max_j = min(len(events), idx + 5)  # up to 4 events ahead: idx+1 .. idx+4
+    max_j = min(len(events), idx + 5)  # idx+1 .. idx+4 (<= 4 events)
     for j in range(idx + 1, max_j):
         ej = events[j]
         if ej.get("period") != period:
@@ -537,31 +549,31 @@ def label_action_and_commit_won(
             item = ("Foul Committed", None)
 
         if item is not None:
-            team_commits.append(item)
             if presser_id is not None and pid_j == presser_id:
                 presser_commits.append(item)
+            else:
+                team_other_commit = 1
 
-    chosen = presser_commits if presser_commits else team_commits
-    if not chosen:
-        return (0, -1)
+    if not presser_commits:
+        return (0, -1, team_other_commit)
 
-    # Commit = 1. Determine commit_won:
-    # 1 if a Tackle Duel had a winning outcome; 0 if Duel lost, Dribbled Past, or Foul Committed.
-    for kind, outcome in chosen:
+    for kind, outcome in presser_commits:
         if kind == "Tackle" and outcome in WON_DUEL_OUTCOMES:
-            return (1, 1)
-    return (1, 0)
+            return (1, 1, team_other_commit)
+    return (1, 0, team_other_commit)
 
 
-def compute_epv_after(
+def compute_epv_after_horizon(
     events: list[dict[str, Any]],
     ev_times: list[float],
     idx: int,
     defending_team: str,
     epv_before: float,
     xt_grid: np.ndarray,
+    max_steps: int,
+    max_sec: float,
+    hard_cap_sec: float,
 ) -> tuple[float, str]:
-    """Look ahead in the same period up to <= 5 events OR <= 6.0 seconds."""
     period = events[idx].get("period")
     t0 = ev_times[idx]
     last_att_loc: tuple[float, float] | None = None
@@ -573,15 +585,13 @@ def compute_epv_after(
             break
         dt = ev_times[j] - t0
         step = j - idx
-        # Include while (step <= 5 OR dt <= 6.0), with a safety cap at 12.0s for stoppages
-        if (step > 5 and dt > 6.0) or dt > 12.0:
+        if (step > max_steps and dt > max_sec) or dt > hard_cap_sec:
             break
 
         team_j = (ej.get("team") or {}).get("name")
         etype_j = (ej.get("type") or {}).get("name")
 
         if team_j != defending_team:
-            # Attacking team events
             if etype_j == "Shot":
                 loc = ej.get("location")
                 shot_xg = float((ej.get("shot") or {}).get("statsbomb_xg") or 0.0)
@@ -599,7 +609,6 @@ def compute_epv_after(
                         return (min(1.0, lookup_xt(xt_grid, fx, fy) * 1.1), "foul_won_box")
                     return (min(1.0, lookup_xt(xt_grid, fx, fy) * 1.1), "foul_won")
 
-            # Ball out of play by attacking team
             if ej.get("out") is True or (
                 etype_j == "Pass" and ((ej.get("pass") or {}).get("outcome") or {}).get("name") == "Out"
             ):
@@ -609,7 +618,6 @@ def compute_epv_after(
             if ev_loc is not None:
                 last_att_loc = ev_loc
         else:
-            # Defending team events
             if etype_j == "Foul Committed":
                 fc = ej.get("foul_committed") or {}
                 if fc.get("penalty"):
@@ -638,23 +646,30 @@ def compute_epv_after(
     return (epv_before, "no_change")
 
 
-def build_pyg_graph(
+# ---------------------------------------------------------------------------
+# Enriched PyTorch Geometric Graph Builder (10-d Node, 6-d Edge)
+# ---------------------------------------------------------------------------
+def build_pyg_graph_v2(
     nodes_raw: list[tuple[float, float, int, int, int, int]],
     ball_x: float,
     ball_y: float,
     action: int,
-    delta_epv: float,
+    delta_epv_3s: float,
+    delta_epv_6s: float,
+    delta_epv_10s: float,
     commit_won: int,
     split_id: int,
     eng_idx: int,
     max_edge_dist: float = 40.0,
 ) -> Data:
-    """Build a PyTorch Geometric Data graph for a single 360 freeze-frame.
+    """Build v2 PyG Data object.
 
-    nodes_raw entries: (x, y, is_defender, is_presser, is_ball_carrier, is_keeper)
-    Node features x: [x/120, y/80, dist_to_ball/120, dist_to_def_goal/120,
-                      is_defender, is_presser, is_ball_carrier, is_keeper]
-    Edge features edge_attr: [dx/120, dy/80, dist/120, same_team]
+    Node features x (10-d float32):
+      [x/120, y/80, dist_to_ball/120, dist_to_def_goal/120,
+       is_defender, is_presser, is_ball_carrier, is_keeper,
+       goal_side_of_ball, dist_to_nearest_opp/40]
+    Edge features edge_attr (6-d float32):
+      [dx/120, dy/80, dist/120, same_team, angle_cos, angle_sin]
     """
     n = len(nodes_raw)
     arr = np.asarray(nodes_raw, dtype=np.float32)  # [N, 6]
@@ -667,6 +682,17 @@ def build_pyg_graph(
 
     dist_ball = np.hypot(xs - ball_x, ys - ball_y)
     dist_goal = np.hypot(DEF_GOAL_X - xs, DEF_GOAL_Y - ys)
+    goal_side_of_ball = (xs > ball_x).astype(np.float32)
+
+    # Pairwise geometry (vectorized)
+    dx_mat = xs[None, :] - xs[:, None]  # dst - src
+    dy_mat = ys[None, :] - ys[:, None]
+    dist_mat = np.hypot(dx_mat, dy_mat)
+
+    # Distance to nearest opposite-team player (capped at 40m)
+    opp_mask = is_def[:, None] != is_def[None, :]
+    opp_dists = np.where(opp_mask, dist_mat, 40.0)
+    dist_nearest_opp = np.minimum(opp_dists.min(axis=1), 40.0) if n > 0 else np.zeros(0, dtype=np.float32)
 
     node_feats = np.stack(
         [
@@ -678,92 +704,103 @@ def build_pyg_graph(
             is_presser,
             is_bc,
             is_gk,
+            goal_side_of_ball,
+            dist_nearest_opp / 40.0,
         ],
         axis=1,
     ).astype(np.float32)
 
     if n > 1:
-        dx = xs[None, :] - xs[:, None]  # dst - src
-        dy = ys[None, :] - ys[:, None]
-        dist = np.hypot(dx, dy)
-        mask = (dist <= max_edge_dist) & (~np.eye(n, dtype=bool))
-        src, dst = np.nonzero(mask)
+        edge_mask = (dist_mat <= max_edge_dist) & (~np.eye(n, dtype=bool))
+        src, dst = np.nonzero(edge_mask)
         if src.size == 0:
-            # Fallback to fully connected without self-loops if all nodes > 40m apart
             src, dst = np.nonzero(~np.eye(n, dtype=bool))
+        dx_e = dx_mat[src, dst]
+        dy_e = dy_mat[src, dst]
+        d_e = dist_mat[src, dst]
+        safe_d = np.maximum(d_e, 1e-6)
         same_team = (is_def[src] == is_def[dst]).astype(np.float32)
+        angle_cos = (dx_e / safe_d).astype(np.float32)
+        angle_sin = (dy_e / safe_d).astype(np.float32)
+
         edge_index = torch.from_numpy(np.vstack([src, dst]).astype(np.int64))
         edge_attr = torch.from_numpy(
             np.stack(
                 [
-                    dx[src, dst] / PITCH_X,
-                    dy[src, dst] / PITCH_Y,
-                    dist[src, dst] / PITCH_X,
+                    dx_e / PITCH_X,
+                    dy_e / PITCH_Y,
+                    d_e / PITCH_X,
                     same_team,
+                    angle_cos,
+                    angle_sin,
                 ],
                 axis=1,
             ).astype(np.float32)
         )
     else:
         edge_index = torch.empty((2, 0), dtype=torch.long)
-        edge_attr = torch.empty((0, 4), dtype=torch.float32)
+        edge_attr = torch.empty((0, 6), dtype=torch.float32)
 
     return Data(
         x=torch.from_numpy(node_feats),
         edge_index=edge_index,
         edge_attr=edge_attr,
         y_action=torch.tensor(action, dtype=torch.long),
-        y_delta_epv=torch.tensor(delta_epv, dtype=torch.float32),
+        y_delta_epv=torch.tensor(delta_epv_6s, dtype=torch.float32),
+        y_delta_epv_3s=torch.tensor(delta_epv_3s, dtype=torch.float32),
+        y_delta_epv_6s=torch.tensor(delta_epv_6s, dtype=torch.float32),
+        y_delta_epv_10s=torch.tensor(delta_epv_10s, dtype=torch.float32),
         y_commit_won=torch.tensor(commit_won, dtype=torch.long),
         split_id=torch.tensor(split_id, dtype=torch.long),
         eng_idx=torch.tensor(eng_idx, dtype=torch.long),
     )
 
 
+# ---------------------------------------------------------------------------
+# Main Pipeline
+# ---------------------------------------------------------------------------
 def main() -> int:
     t_start = time.time()
 
-    # 1. Strict match-grouped split
+    # 1. Exact same match-grouped split (161/34/35, seed=42)
     match_meta, match_to_split = build_match_splits()
     train_ids = sorted(mid for mid, sp in match_to_split.items() if sp == "train")
     val_ids = sorted(mid for mid, sp in match_to_split.items() if sp == "val")
     test_ids = sorted(mid for mid, sp in match_to_split.items() if sp == "test")
 
-    print("=" * 76)
+    print("=" * 80)
     print("STEP 1: MATCH-GROUPED SPLITS (seed=42, stratified by competition)")
-    print("=" * 76)
-    print(f"Total paired matches: {len(match_meta)}")
-    print(f"  train: {len(train_ids)} matches")
-    print(f"  val  : {len(val_ids)} matches")
-    print(f"  test : {len(test_ids)} matches")
+    print("=" * 80)
+    print(f"Total paired matches: {len(match_meta)} -> train={len(train_ids)}, val={len(val_ids)}, test={len(test_ids)}")
     overlap = (
         len(set(train_ids) & set(val_ids))
         + len(set(train_ids) & set(test_ids))
         + len(set(val_ids) & set(test_ids))
     )
-    print(f"  Cross-split match_id overlap: {overlap}")
+    print(f"Cross-split match_id overlap: {overlap}")
 
-    # 2. Fit Train-Only 16x12 xT Grid
-    print("\n" + "=" * 76)
+    # 2. Train-Only 16x12 xT Grid
+    print("\n" + "=" * 80)
     print("STEP 2: TRAIN-ONLY 16x12 EXPECTED THREAT (xT) GRID")
-    print("=" * 76)
+    print("=" * 80)
     xt_grid, xt_summary = fit_train_only_xt(train_ids)
-    for k, v in xt_summary.items():
-        if isinstance(v, float):
-            print(f"  {k:<28}: {v:.6f}")
-        else:
-            print(f"  {k:<28}: {v}")
+    print(
+        f"  Fit on {xt_summary['n_train_matches']} train matches | "
+        f"own_box={xt_summary['own_box_xt_10_40']:.4f} | mid={xt_summary['midfield_xt_60_40']:.4f} | "
+        f"pen_spot={xt_summary['penalty_spot_xt_108_40']:.4f} | max={xt_summary['max_xt']:.4f}"
+    )
 
-    # 3. Extract engagements, features, labels, and PyG graphs
-    print("\n" + "=" * 76)
-    print("STEP 3: EXTRACTING ENGAGEMENTS, FEATURES & 360 GRAPHS")
-    print("=" * 76)
+    # 3. Extract Outfield Engagements, Strict Attribution, Rich Tactical Features & v2 Graphs
+    print("\n" + "=" * 80)
+    print("STEP 3: EXTRACTING v2 OUTFIELD ENGAGEMENTS, MULTI-HORIZON TARGETS & GRAPHS")
+    print("=" * 80)
 
     rows: list[dict[str, Any]] = []
     graphs: list[Data] = []
+    total_candidates = 0
+    dropped_gk = 0
     dropped_missing_loc = 0
     dropped_missing_actor = 0
-    total_candidates = 0
 
     for mid in sorted(match_meta.keys()):
         events = safe_load_json(EVENTS_DIR / f"{mid}.json")
@@ -779,6 +816,11 @@ def main() -> int:
                     ts_map[f["event_uuid"]] = f
 
         ev_times = [parse_timestamp_sec(e.get("timestamp")) for e in events]
+        score_snapshots = compute_chronological_scores(events)
+
+        # Identify the two team names in this match for score differential lookup
+        match_teams = sorted({(e.get("team") or {}).get("name") for e in events if (e.get("team") or {}).get("name")})
+
         meta = match_meta[mid]
         split_name = match_to_split[mid]
         split_id = SPLIT_TO_ID[split_name]
@@ -791,6 +833,12 @@ def main() -> int:
                 continue
             total_candidates += 1
 
+            pos_name = (ev.get("position") or {}).get("name")
+            defender_role = map_defender_role(pos_name)
+            if defender_role == "GK/Other":
+                dropped_gk += 1
+                continue
+
             loc = ev.get("location")
             if not loc or len(loc) < 2:
                 dropped_missing_loc += 1
@@ -799,7 +847,6 @@ def main() -> int:
             frame_obj = ts_map[ev_id]
             ff = frame_obj.get("freeze_frame") or []
 
-            # Find actor in freeze frame
             actor_loc: list[float] | None = None
             for p in ff:
                 if p.get("actor") and p.get("location") and len(p["location"]) >= 2:
@@ -809,14 +856,13 @@ def main() -> int:
                 dropped_missing_actor += 1
                 continue
 
-            # Flip Pressure event coordinates into ATTACKING-RIGHT frame
+            # Flip to ATTACKING-RIGHT frame (defended goal at (120, 40))
             presser_x, presser_y = clamp_pitch(*flip_to_attack_right(actor_loc[0], actor_loc[1]))
 
-            # Transform all visible players in freeze_frame
-            # Store: (x, y, is_defender, is_presser, is_keeper)
             def_teammates: list[tuple[float, float]] = []
             def_all: list[tuple[float, float]] = []
-            att_all: list[tuple[int, float, float]] = []  # (idx_in_parsed, x, y)
+            def_non_gk_xs: list[float] = []
+            att_all: list[tuple[int, float, float]] = []
             parsed_players: list[tuple[float, float, int, int, int]] = []
 
             for p in ff:
@@ -831,34 +877,62 @@ def main() -> int:
                 parsed_players.append((px, py, is_def, is_act, is_gk))
                 if is_def:
                     def_all.append((px, py))
+                    if not is_gk:
+                        def_non_gk_xs.append(px)
                     if not is_act:
                         def_teammates.append((px, py))
                 else:
                     att_all.append((p_idx, px, py))
 
             defending_team = (ev.get("team") or {}).get("name", "Unknown")
+            opp_teams = [t for t in match_teams if t != defending_team]
+            attacking_team = opp_teams[0] if opp_teams else "Unknown"
 
-            # Locate ball-carrier in attacking-right frame
+            # Game state strictly prior to this event
+            sc = score_snapshots[idx]
+            def_goals = sc.get(defending_team, 0)
+            att_goals = sc.get(attacking_team, 0)
+            def_score_diff = def_goals - att_goals
+            is_leading = int(def_score_diff > 0)
+            is_trailing = int(def_score_diff < 0)
+
+            # Ball carrier location in attacking-right frame
             ball_x, ball_y, bc_node_idx = find_ball_carrier_pos(
                 events, ev_times, idx, defending_team, (presser_x, presser_y), att_all
             )
 
-            # Core geometry
+            # Base 1v1 & Geometry
             dist_presser_to_ball = math.hypot(presser_x - ball_x, presser_y - ball_y)
             ball_dist_to_def_goal = math.hypot(DEF_GOAL_X - ball_x, DEF_GOAL_Y - ball_y)
             ball_angle_to_def_goal = math.atan2(DEF_GOAL_Y - ball_y, max(DEF_GOAL_X - ball_x, 1e-6))
             ball_dist_to_touchline = min(ball_y, PITCH_Y - ball_y)
             pitch_zone = get_pitch_zone(ball_y)
 
-            # Teammate Cover & Graph Context Features
+            # Momentum & Pressing Alignment / Closing Proxy
+            prev_dx, prev_dy, prev_speed_proxy, attack_progressing = compute_momentum(
+                events, ev_times, idx, defending_team
+            )
+            presser_goal_side = int(presser_x > ball_x)
+            pb_dx = ball_x - presser_x
+            pb_dy = ball_y - presser_y
+            pb_norm = math.hypot(pb_dx, pb_dy)
+            prev_norm = math.hypot(prev_dx, prev_dy)
+            if pb_norm > 1e-6 and prev_norm > 1e-6:
+                presser_closing_cos = (pb_dx * prev_dx + pb_dy * prev_dy) / (pb_norm * prev_norm)
+            else:
+                presser_closing_cos = 0.0
+            dist_presser_to_goal_line_ray, _ = point_to_segment_perp_dist(
+                presser_x, presser_y, ball_x, ball_y, DEF_GOAL_X, DEF_GOAL_Y
+            )
+
+            # v1 Cover & 360 Context Features
             n_def_visible = len(def_all)
             n_att_visible = len(att_all)
             num_advantage = n_def_visible - n_att_visible
 
-            goal_side_teammates: list[tuple[float, float, float]] = []  # (dist_to_presser, tx, ty)
+            goal_side_teammates: list[tuple[float, float, float]] = []
             n_cover_goal_side = 0
             cover_in_goal_corridor = 0
-
             for tx, ty in def_teammates:
                 d_presser = math.hypot(tx - presser_x, ty - presser_y)
                 if tx > presser_x:
@@ -878,45 +952,126 @@ def main() -> int:
                 nearest_cover_x_diff = 0.0
                 has_cover_goal_side = 0
 
-            # Attacking options excluding ball-carrier
+            # Attacking options + Passing-Lane Obstruction
             n_open_attackers = 0
             nearest_att_option_dist = 40.0
+            n_att_options = 0
+            n_blocked_pass_lanes = 0
+
             for p_idx, ax, ay in att_all:
                 if p_idx == bc_node_idx:
                     continue
+                n_att_options += 1
                 d_ball = math.hypot(ax - ball_x, ay - ball_y)
                 if d_ball < nearest_att_option_dist:
                     nearest_att_option_dist = d_ball
                 min_def_d = min((math.hypot(ax - dx, ay - dy) for dx, dy in def_all), default=999.0)
                 if min_def_d > 5.0:
                     n_open_attackers += 1
+                # Check if any defender lies within 2.0m perp distance of ball->attacker segment (0 < t < 1)
+                lane_blocked = False
+                for dx, dy in def_all:
+                    perp_d, t_seg = point_to_segment_perp_dist(dx, dy, ball_x, ball_y, ax, ay)
+                    if 0.0 < t_seg < 1.0 and perp_d <= 2.0:
+                        lane_blocked = True
+                        break
+                if lane_blocked:
+                    n_blocked_pass_lanes += 1
 
-            visible_area_sqm = shoelace_area(frame_obj.get("visible_area"))
-
-            # Momentum from preceding attacking Carry/Pass within 3.0s
-            prev_dx, prev_dy, prev_speed_proxy, attack_progressing = compute_momentum(
-                events, ev_times, idx, defending_team
+            frac_blocked_pass_lanes = (
+                float(n_blocked_pass_lanes) / float(n_att_options) if n_att_options > 0 else 0.0
             )
 
-            # Ground-truth Action & Outcome
+            # Defensive Compactness & Line Depth
+            if len(def_all) >= 2:
+                def_arr = np.asarray(def_all, dtype=np.float64)
+                centroid = def_arr.mean(axis=0)
+                dists_c = np.hypot(def_arr[:, 0] - centroid[0], def_arr[:, 1] - centroid[1])
+                def_compactness_std = float(np.std(dists_c))
+            else:
+                def_compactness_std = 0.0
+
+            def_line_depth_x = float(max(def_non_gk_xs)) if def_non_gk_xs else float(presser_x)
+            presser_ahead_of_line = def_line_depth_x - presser_x
+
+            # Local Numerical Superiority (10m & 15m around ball-carrier)
+            local_def_10m = 0
+            local_def_15m = 0
+            for dx, dy in def_all:
+                d_b = math.hypot(dx - ball_x, dy - ball_y)
+                if d_b <= 10.0:
+                    local_def_10m += 1
+                if d_b <= 15.0:
+                    local_def_15m += 1
+
+            local_att_10m = 0
+            for _, ax, ay in att_all:
+                if math.hypot(ax - ball_x, ay - ball_y) <= 10.0:
+                    local_att_10m += 1
+            if bc_node_idx == -1:
+                local_att_10m += 1  # count ball-carrier itself if occluded
+            local_num_adv_10m = local_def_10m - local_att_10m
+
+            # Attacker Escape Space: nearest defender inside forward 90-deg cone toward (120, 40)
+            goal_vx = DEF_GOAL_X - ball_x
+            goal_vy = DEF_GOAL_Y - ball_y
+            goal_vnorm = math.hypot(goal_vx, goal_vy)
+            att_forward_space = 30.0
+            if goal_vnorm > 1e-6:
+                gux = goal_vx / goal_vnorm
+                guy = goal_vy / goal_vnorm
+                for dx, dy in def_all:
+                    vx = dx - ball_x
+                    vy = dy - ball_y
+                    d_v = math.hypot(vx, vy)
+                    if d_v < 1e-6:
+                        att_forward_space = 0.0
+                        break
+                    cos_ang = (vx * gux + vy * guy) / d_v
+                    if cos_ang >= COS_45_DEG and d_v < att_forward_space:
+                        att_forward_space = d_v
+
+            visible_area_sqm = shoelace_area(frame_obj.get("visible_area"))
+            cover_density_per_1000sqm = float(n_cover_goal_side) / max(visible_area_sqm / 1000.0, 0.1)
+
+            # Strict Presser Attribution
             player_obj = ev.get("player") or {}
             player_id = int(player_obj.get("id") or -1)
             player_name = str(player_obj.get("name") or "Unknown")
-            pos_name = (ev.get("position") or {}).get("name")
-            defender_role = map_defender_role(pos_name)
 
-            action, commit_won = label_action_and_commit_won(
+            action, commit_won, team_other_commit = label_strict_presser_action(
                 events, ev_times, idx, defending_team, player_id if player_id != -1 else None
             )
+
+            # Multi-Horizon Ground-Truth Outcomes (3s, 6s, 10s)
             epv_before = lookup_xt(xt_grid, ball_x, ball_y)
-            epv_after, outcome_reason = compute_epv_after(
-                events, ev_times, idx, defending_team, epv_before, xt_grid
+            epv_after_3s, outcome_reason_3s = compute_epv_after_horizon(
+                events, ev_times, idx, defending_team, epv_before, xt_grid,
+                max_steps=3, max_sec=3.0, hard_cap_sec=6.0,
             )
-            delta_epv = epv_after - epv_before
+            epv_after_6s, outcome_reason_6s = compute_epv_after_horizon(
+                events, ev_times, idx, defending_team, epv_before, xt_grid,
+                max_steps=5, max_sec=6.0, hard_cap_sec=12.0,
+            )
+            epv_after_10s, outcome_reason_10s = compute_epv_after_horizon(
+                events, ev_times, idx, defending_team, epv_before, xt_grid,
+                max_steps=8, max_sec=10.0, hard_cap_sec=18.0,
+            )
+
+            delta_epv_3s = epv_after_3s - epv_before
+            delta_epv_6s = epv_after_6s - epv_before
+            delta_epv_10s = epv_after_10s - epv_before
+
+            # Decomposed 6s categorical outcome flags (mutually exclusive & exhaustive)
+            y_turnover = int(outcome_reason_6s == "turnover")
+            y_shot = int(outcome_reason_6s == "shot")
+            y_foul = int(outcome_reason_6s in {"foul_won", "foul_won_box", "penalty"})
+            y_progression = int(outcome_reason_6s in {"progression", "no_change"})
 
             eng_idx = len(rows)
             rows.append(
                 {
+                    # Metadata & Game State
                     "match_id": mid,
                     "competition": meta["competition"],
                     "season": meta["season"],
@@ -928,14 +1083,28 @@ def main() -> int:
                     "defender_role": defender_role,
                     "period": int(ev.get("period") or 1),
                     "minute": int(ev.get("minute") or 0),
+                    "def_score_diff": int(def_score_diff),
+                    "is_leading": is_leading,
+                    "is_trailing": is_trailing,
                     "counterpress": int(bool(ev.get("counterpress", False))),
+                    # Strict Presser Labels & Multi-Horizon Outcomes
                     "action": action,
+                    "team_other_commit": team_other_commit,
                     "commit_won": commit_won,
                     "epv_before": float(epv_before),
-                    "epv_after": float(epv_after),
-                    "delta_epv": float(delta_epv),
-                    "outcome_reason": outcome_reason,
-                    # Core geometry
+                    "epv_after": float(epv_after_6s),
+                    "delta_epv": float(delta_epv_6s),
+                    "delta_epv_3s": float(delta_epv_3s),
+                    "delta_epv_6s": float(delta_epv_6s),
+                    "delta_epv_10s": float(delta_epv_10s),
+                    "outcome_reason": outcome_reason_6s,
+                    "outcome_reason_3s": outcome_reason_3s,
+                    "outcome_reason_10s": outcome_reason_10s,
+                    "y_turnover": y_turnover,
+                    "y_shot": y_shot,
+                    "y_foul": y_foul,
+                    "y_progression": y_progression,
+                    # Base 1v1 & Geometry
                     "ball_x": float(ball_x),
                     "ball_y": float(ball_y),
                     "presser_x": float(presser_x),
@@ -945,27 +1114,41 @@ def main() -> int:
                     "ball_angle_to_def_goal": float(ball_angle_to_def_goal),
                     "ball_dist_to_touchline": float(ball_dist_to_touchline),
                     "pitch_zone": pitch_zone,
-                    # Teammate Cover & Graph Context Features
-                    "n_def_visible": int(n_def_visible),
-                    "n_att_visible": int(n_att_visible),
-                    "num_advantage": int(num_advantage),
-                    "n_cover_goal_side": int(n_cover_goal_side),
-                    "nearest_cover_dist": float(nearest_cover_dist),
-                    "has_cover_goal_side": int(has_cover_goal_side),
-                    "nearest_cover_x_diff": float(nearest_cover_x_diff),
-                    "cover_in_goal_corridor": int(cover_in_goal_corridor),
-                    "n_open_attackers": int(n_open_attackers),
-                    "nearest_att_option_dist": float(nearest_att_option_dist),
-                    "visible_area_sqm": float(visible_area_sqm),
+                    "presser_goal_side": presser_goal_side,
+                    "presser_closing_cos": float(presser_closing_cos),
+                    "dist_presser_to_goal_line_ray": float(dist_presser_to_goal_line_ray),
                     # Momentum
                     "prev_dx": float(prev_dx),
                     "prev_dy": float(prev_dy),
                     "prev_speed_proxy": float(prev_speed_proxy),
                     "attack_progressing": int(attack_progressing),
+                    # Rich 360 Multi-Player & Cover Context
+                    "n_def_visible": int(n_def_visible),
+                    "n_att_visible": int(n_att_visible),
+                    "num_advantage": int(num_advantage),
+                    "n_cover_goal_side": int(n_cover_goal_side),
+                    "has_cover_goal_side": int(has_cover_goal_side),
+                    "nearest_cover_dist": float(nearest_cover_dist),
+                    "nearest_cover_x_diff": float(nearest_cover_x_diff),
+                    "cover_in_goal_corridor": int(cover_in_goal_corridor),
+                    "n_open_attackers": int(n_open_attackers),
+                    "nearest_att_option_dist": float(nearest_att_option_dist),
+                    "visible_area_sqm": float(visible_area_sqm),
+                    "n_blocked_pass_lanes": int(n_blocked_pass_lanes),
+                    "frac_blocked_pass_lanes": float(frac_blocked_pass_lanes),
+                    "def_compactness_std": float(def_compactness_std),
+                    "def_line_depth_x": float(def_line_depth_x),
+                    "presser_ahead_of_line": float(presser_ahead_of_line),
+                    "local_def_10m": int(local_def_10m),
+                    "local_att_10m": int(local_att_10m),
+                    "local_num_adv_10m": int(local_num_adv_10m),
+                    "local_def_15m": int(local_def_15m),
+                    "att_forward_space": float(att_forward_space),
+                    "cover_density_per_1000sqm": float(cover_density_per_1000sqm),
                 }
             )
 
-            # Build PyG Graph aligned 1-to-1 with row eng_idx
+            # Build v2 PyG Graph aligned 1-to-1
             nodes_raw: list[tuple[float, float, int, int, int, int]] = []
             for p_idx, (px, py, is_def, is_act, is_gk) in enumerate(parsed_players):
                 is_bc = 1 if p_idx == bc_node_idx else 0
@@ -974,12 +1157,14 @@ def main() -> int:
                 nodes_raw.append((ball_x, ball_y, 0, 0, 1, 0))
 
             graphs.append(
-                build_pyg_graph(
+                build_pyg_graph_v2(
                     nodes_raw=nodes_raw,
                     ball_x=ball_x,
                     ball_y=ball_y,
                     action=action,
-                    delta_epv=delta_epv,
+                    delta_epv_3s=delta_epv_3s,
+                    delta_epv_6s=delta_epv_6s,
+                    delta_epv_10s=delta_epv_10s,
                     commit_won=commit_won,
                     split_id=split_id,
                     eng_idx=eng_idx,
@@ -988,6 +1173,8 @@ def main() -> int:
 
     df = pd.DataFrame(rows)
     assert len(df) == len(graphs), "Parquet and graphs.pt must be aligned 1-to-1!"
+    assert int((df["y_turnover"] + df["y_shot"] + df["y_foul"] + df["y_progression"]).min()) == 1
+    assert int((df["y_turnover"] + df["y_shot"] + df["y_foul"] + df["y_progression"]).max()) == 1
 
     parquet_path = PROCESSED_DIR / "engagements.parquet"
     graphs_path = PROCESSED_DIR / "graphs.pt"
@@ -995,95 +1182,79 @@ def main() -> int:
     torch.save(graphs, graphs_path)
 
     # -----------------------------------------------------------------------
-    # Sanity Printouts & Audit
+    # Session 5 Audit & Sanity Printouts
     # -----------------------------------------------------------------------
     print(f"Total 360-linked Pressure candidates : {total_candidates:,}")
-    print(f"Dropped (missing location)           : {dropped_missing_loc:,}")
-    print(f"Dropped (missing actor in 360 frame) : {dropped_missing_actor:,}")
-    print(f"Final engagements retained           : {len(df):,}")
+    print(f"Dropped GK/Other                     : {dropped_gk:,}")
+    print(f"Dropped missing location/actor       : {dropped_missing_loc + dropped_missing_actor:,}")
+    print(f"Final v2 outfield engagements        : {len(df):,}")
 
-    print("\n--- Split Row & Match Counts ---")
+    print("\n--- Split Sizes & Zero-Leakage Check ---")
     for sp in ("train", "val", "test"):
         sub = df[df["split"] == sp]
         print(f"  {sp:<5}: {sub['match_id'].nunique():>3} matches | {len(sub):>6,} rows ({len(sub)/len(df)*100:5.2f}%)")
-
-    # Verify zero overlap in parquet itself
     s_tr = set(df.loc[df["split"] == "train", "match_id"].unique())
     s_va = set(df.loc[df["split"] == "val", "match_id"].unique())
     s_te = set(df.loc[df["split"] == "test", "match_id"].unique())
     assert len(s_tr & s_va) == 0 and len(s_tr & s_te) == 0 and len(s_va & s_te) == 0
-    print("  Verified 0 overlapping match_ids in engagements.parquet.")
+    print("  Verified 0 overlapping match_ids across train/val/test.")
+    print(f"  Total null cells across all {len(df.columns)} columns: {int(df.isna().sum().sum())}")
 
-    print("\n--- Action Class Balance ---")
-    act_counts = df["action"].value_counts().sort_index()
-    for a_val, cnt in act_counts.items():
-        lbl = "Commit (1)" if a_val == 1 else "Hold   (0)"
-        print(f"  {lbl}: {cnt:>6,} ({cnt / len(df) * 100:5.2f}%)")
+    print("\n--- Strict Presser Attribution Audit (vs. v1 19.61%) ---")
+    n_strict = int((df["action"] == 1).sum())
+    n_other_only = int(((df["action"] == 0) & (df["team_other_commit"] == 1)).sum())
+    n_other_total = int((df["team_other_commit"] == 1).sum())
+    n_hold = int((df["action"] == 0).sum())
+    n_won = int(((df["action"] == 1) & (df["commit_won"] == 1)).sum())
+    print(f"  Strict presser Commit (action == 1)        : {n_strict:>6,} ({n_strict/len(df)*100:5.2f}%)  [v1 was 19.61%]")
+    print(f"  Other-teammate-only commits (excluded!)    : {n_other_only:>6,} ({n_other_only/len(df)*100:5.2f}%)")
+    print(f"  Any team_other_commit == 1                 : {n_other_total:>6,} ({n_other_total/len(df)*100:5.2f}%)")
+    print(f"  Strict Hold (action == 0)                  : {n_hold:>6,} ({n_hold/len(df)*100:5.2f}%)")
+    print(f"  Strict presser commit_won == 1             : {n_won:>6,} ({n_won/max(n_strict,1)*100:5.2f}% of strict commits)")
 
-    print("\n--- Commit Won Breakdown (action == 1 only) ---")
-    cw = df.loc[df["action"] == 1, "commit_won"].value_counts().sort_index()
-    n_commit = int((df["action"] == 1).sum())
-    for val, cnt in cw.items():
-        lbl = "Won  (1)" if val == 1 else "Lost (0)"
-        print(f"  {lbl}: {cnt:>6,} ({cnt / max(n_commit, 1) * 100:5.2f}%)")
+    print("\n--- Decomposed 6s Outcome Flags ---")
+    for col in ["y_progression", "y_turnover", "y_foul", "y_shot"]:
+        cnt = int(df[col].sum())
+        print(f"  {col:<15}: {cnt:>6,} ({cnt/len(df)*100:5.2f}%)")
 
-    print("\n--- Outcome Reason Breakdown ---")
-    for reason, cnt in df["outcome_reason"].value_counts().items():
-        print(f"  {reason:<15}: {cnt:>6,} ({cnt / len(df) * 100:5.2f}%)")
+    print("\n--- Multi-Horizon delta_epv Summary (Commit vs. Hold) ---")
+    print(f"  {'Horizon':<10} {'Group':<10} {'N':>7} {'Mean':>9} {'Std':>9} {'P05':>9} {'P50':>9} {'P95':>9}")
+    for h_lbl, col in [("3s", "delta_epv_3s"), ("6s (main)", "delta_epv_6s"), ("10s", "delta_epv_10s")]:
+        for a_val, a_lbl in [(0, "Hold (0)"), (1, "Commit (1)")]:
+            s = df.loc[df["action"] == a_val, col]
+            qs = np.percentile(s, [5, 50, 95])
+            print(
+                f"  {h_lbl:<10} {a_lbl:<10} {len(s):>7,} {s.mean():>9.5f} {s.std():>9.5f} "
+                f"{qs[0]:>9.5f} {qs[1]:>9.5f} {qs[2]:>9.5f}"
+            )
 
-    print("\n--- delta_epv Distribution by Action ---")
-    print(f"  {'Group':<12} {'N':>7} {'Mean':>9} {'Std':>9} {'P01':>9} {'P05':>9} {'P50':>9} {'P95':>9} {'P99':>9}")
-    for a_val, lbl in [(0, "Hold (0)"), (1, "Commit (1)")]:
-        s = df.loc[df["action"] == a_val, "delta_epv"]
-        qs = np.percentile(s, [1, 5, 50, 95, 99])
-        print(
-            f"  {lbl:<12} {len(s):>7,} {s.mean():>9.5f} {s.std():>9.5f} "
-            f"{qs[0]:>9.5f} {qs[1]:>9.5f} {qs[2]:>9.5f} {qs[3]:>9.5f} {qs[4]:>9.5f}"
-        )
-
-    print("\n--- delta_epv Distribution by Defender Role ---")
-    print(f"  {'Role':<10} {'N':>7} {'Commit%':>8} {'Mean':>9} {'Std':>9} {'P01':>9} {'P05':>9} {'P50':>9} {'P95':>9} {'P99':>9}")
-    for role in ["CB", "FB/WB", "CDM", "CM/AM", "ATT", "GK/Other"]:
-        sub = df[df["defender_role"] == role]
-        if len(sub) == 0:
-            continue
-        s = sub["delta_epv"]
-        qs = np.percentile(s, [1, 5, 50, 95, 99])
-        c_rate = sub["action"].mean() * 100.0
-        print(
-            f"  {role:<10} {len(sub):>7,} {c_rate:>7.2f}% {s.mean():>9.5f} {s.std():>9.5f} "
-            f"{qs[0]:>9.5f} {qs[1]:>9.5f} {qs[2]:>9.5f} {qs[3]:>9.5f} {qs[4]:>9.5f}"
-        )
-
-    print("\n--- 5 Sample Engagements (Coordinate Orientation Check) ---")
-    sample_cols = [
-        "match_id",
-        "defender_role",
-        "ball_x",
-        "presser_x",
-        "n_cover_goal_side",
-        "nearest_cover_x_diff",
-        "action",
-        "delta_epv",
-        "outcome_reason",
+    print("\n--- New Tactical Feature Means (Commit vs. Hold) ---")
+    audit_feats = [
+        "n_blocked_pass_lanes",
+        "frac_blocked_pass_lanes",
+        "def_compactness_std",
+        "presser_ahead_of_line",
+        "local_num_adv_10m",
+        "att_forward_space",
+        "cover_density_per_1000sqm",
+        "presser_closing_cos",
+        "def_score_diff",
     ]
-    sample_df = df[sample_cols].iloc[[0, 100, 1000, 5000, 10000]].copy()
-    print(sample_df.to_string(index=True))
+    print(f"  {'Feature':<28} {'Hold (0) Mean':>14} {'Commit (1) Mean':>16} {'Diff (C - H)':>14}")
+    for feat in audit_feats:
+        mh = float(df.loc[df["action"] == 0, feat].mean())
+        mc = float(df.loc[df["action"] == 1, feat].mean())
+        print(f"  {feat:<28} {mh:>14.4f} {mc:>16.4f} {mc - mh:>+14.4f}")
 
-    print("\n--- Null Counts ---")
-    total_nulls = int(df.isna().sum().sum())
-    print(f"  Total null cells across all {len(df.columns)} columns: {total_nulls}")
-    if total_nulls > 0:
-        print(df.isna().sum()[df.isna().sum() > 0])
-
+    # Verify graph tensor dimensions
+    g0 = graphs[0]
     parquet_mb = parquet_path.stat().st_size / (1024 * 1024)
     graphs_mb = graphs_path.stat().st_size / (1024 * 1024)
     elapsed = time.time() - t_start
 
-    print("\n--- Output File Sizes & Runtime ---")
+    print("\n--- Output Artifacts & Graph Dimensions ---")
     print(f"  data/processed/engagements.parquet : {parquet_mb:.2f} MB ({len(df):,} rows x {len(df.columns)} cols)")
-    print(f"  data/processed/graphs.pt           : {graphs_mb:.2f} MB ({len(graphs):,} graphs)")
-    print(f"  results/xt_grid.npy                : {xt_grid.shape} (saved)")
+    print(f"  data/processed/graphs.pt           : {graphs_mb:.2f} MB ({len(graphs):,} graphs | x={tuple(g0.x.shape)}, edge_attr={tuple(g0.edge_attr.shape)})")
     print(f"  Total runtime                      : {elapsed:.1f}s")
     return 0
 

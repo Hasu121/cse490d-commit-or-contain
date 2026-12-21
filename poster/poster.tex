@@ -1,0 +1,205 @@
+% ======================================================================
+%  CSE490D OFFICIAL POSTER — Commit or Contain (BRAC University)
+%  Uses researchposter.cls (48in x 24in, 4 columns, header=band)
+% ======================================================================
+\documentclass[width=48in,height=24in,columns=4,header=band,textscale=0.90]{researchposter}
+
+% ---- Colours ---------------------------------------------------------
+\definecolor{accent}{RGB}{0,111,148}    % title band, sub-headings, boxes
+\definecolor{second}{RGB}{194,80,12}    % key results, takeaways
+\colorlet{headingrule}{accent}          % line under section headings
+
+% ---- Title band ------------------------------------------------------
+\title{Commit or Contain: Evaluating Defensive Tackle-vs.-Hold Decisions Using Spatial Graph Context and StatsBomb 360 Data}
+\course{CSE490D: Introduction to Football Data and Analytics}
+\author{Hasnain Ashraf \and [Teammate 2] \and [Teammate 3] \and [Teammate 4]}
+\institute{Department of Computer Science and Engineering, BRAC University}
+
+\logoleft{bracu_logo.pdf}
+\logoright{}
+\qrlink{https://github.com/Hasu121/cse490d-commit-or-contain}
+\qrcaption{Scan for code \& audits}
+
+% ======================================================================
+\begin{document}
+\maketitle
+
+\begin{postercolumns}
+
+% ------------------------ COLUMN 1 ------------------------------------
+\begin{pcolumn}
+
+\section{Abstract}
+Should a pressing defender commit to a tackle or hold position given teammate cover? Coaches, analysts, and scouts need counterfactual answers to evaluate defensive discipline. Using 230 Hudl StatsBomb 360 matches (63,515 outfield pressures), we estimate expected possession value change ($\Delta\mathrm{EPV}_{6\mathrm{s}}$) via IPW-weighted 4-outcome decomposed models, spatial graph attention (\texttt{GATv2Conv}), and causal DR/R-learners. Adding 360 cover context significantly beats 1v1 baselines ($r = 0.2013$, $p = 0.0020$) and lowers AIPW threat allowed by 42.5\%.
+
+\section{Literature Review}
+Prior defensive valuation splits into two ideas. First, on-ball and retrospective credit frameworks such as VAEP~\cite{vaep} and DEFCON~\cite{defcon} score completed tackles or 1v1 outcomes, but either ignore unexecuted alternatives or rely on proprietary 25\,Hz tracking. Second, static counterfactual positioning models---such as off-ball pressing valuation~\cite{umemoto} and back-four spatial indicators~\cite{backfour}---optimize where defenders stand rather than the discrete tackle-vs.-hold risk trade-off. Our project fills this gap with open-data counterfactual \textbf{Commit vs.\ Hold} valuation conditioned on multi-player 360 cover.
+
+\section{Research Objectives}
+\begin{highlight}[Research question]
+When an outfield defender presses a ball-carrier, should they commit to a tackle or hold position given surrounding teammate cover, and how much threat does that choice save?
+\end{highlight}
+\begin{enumerate}
+  \item Quantify 6-second possession threat change ($\Delta\mathrm{EPV}_{6\mathrm{s}}$) for Commit vs.\ Hold using a leak-free, train-only $16\times12$ Expected Threat (xT) + shot xG target.
+  \item Compare a 1v1 No-Cover baseline against 360-cover GBDTs, 4-outcome decomposition, PyTorch \texttt{GATv2Conv}, and causal DR/R-learners on unseen matches and unseen tournaments.
+  \item Produce Empirical Bayes Defender Decision Quality (EB-DDQ) rankings and pitch-zone decision maps actionable for coaches and scouts.
+\end{enumerate}
+
+\section{Dataset}
+\begin{itemize}
+  \item \textbf{Source:} Hudl StatsBomb Open Data 360 (events + freeze-frames).
+  \item \textbf{Coverage:} UEFA Euro 2020, FIFA World Cup 2022, Women's World Cup 2023, UEFA Euro 2024 (230 paired matches; 161/34/35 match-grouped split).
+  \item \textbf{One row is:} One 360-linked outfield \texttt{Pressure} engagement (63,515 rows, 69 features, aligned 1-to-1 with PyG player graphs).
+  \item \textbf{Cleaning:} Dropped 35 GK/Other outliers and excluded 1,265 non-presser teammate tackles via strict \texttt{player\_id} attribution $\rightarrow$ 17.61\% Commit, 82.39\% Hold, 0\% missing.
+\end{itemize}
+\textbf{Data limit:} Static 360 snapshots lack 25\,Hz closing velocities, defender body orientation, and heavy-touch micro-kinematics.
+
+\end{pcolumn}
+
+% ------------------------ COLUMN 2 ------------------------------------
+\begin{pcolumn}
+
+\section{Exploratory Data Analysis}
+Before modeling, we audit spatial pressure zones, teammate cover, and local numerical superiority in the attacking-right frame (defended goal at $x=120$).
+
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/eda_pitch_map.pdf}
+  \caption{Commit rate rises from high-press zones (13.6\%) to the defensive third (20.0\%), where losing a 1v1 carries the highest shot risk.}
+\end{figure}
+
+\begin{figure}
+  \includegraphics[width=\linewidth]{figures/eda_cover_outcome.pdf}
+  \caption{Isolated defenders commit often (22.7\%) despite lacking cover, while local 10\,m numerical superiority drives higher Commit rates (14.7\% $\rightarrow$ 20.6\%).}
+\end{figure}
+
+\begin{table}
+  \caption{Summary of five core spatial and 360 cover features ($n = 63{,}515$).}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+    \toprule
+    Feature & Mean & SD & Min & Max & Miss. \\
+    \midrule
+    Ball dist.\ to goal (m)   & 63.30 & 26.41 &  2.70 & 125.76 & 0\% \\
+    Presser-to-ball dist.\ (m)&  3.46 &  2.69 &  0.06 &  96.30 & 0\% \\
+    Goal-side cover count     &  2.86 &  1.79 &  0.00 &  10.00 & 0\% \\
+    Local 10\,m num.\ adv.    &  0.36 &  1.23 & -7.00 &   7.00 & 0\% \\
+    Blocked pass-lane frac.   &  0.61 &  0.26 &  0.00 &   1.00 & 0\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\takeaway{EDA revealed 35 GK outliers and 1,265 misattributed teammate commits; fixing attribution, adding passing-lane obstruction \& local 10\,m superiority, and confirming via LOGO ablation that Momentum/Closing \& Local Superiority drive signal (while raw Game State adds noise) shaped our v2 model.}
+
+\end{pcolumn}
+
+% ------------------------ COLUMN 3 ------------------------------------
+\begin{pcolumn}
+
+\section{Proposed Methodology}
+
+\begin{figure}
+  \begin{tikzpicture}[x=.01\linewidth, y=1.18\pu]
+    \node[block]     (in)   at (50,0)    {StatsBomb Events + 360 Freeze-Frames (230 matches)};
+    \node[block]     (dec)  at (50,-20)  {Strict Presser Labeling \& Train-Only $16\times12$ xT};
+    \node[block]     (p1)   at (12,-43)  {1v1\\Geometry};
+    \node[block]     (p2)   at (37,-43)  {Momentum\\\& Closing};
+    \node[block]     (p3)   at (63,-43)  {360 Cover\\\& Lanes};
+    \node[block]     (pn)   at (88,-43)  {PyG Spatial\\Graph};
+    \node[block]     (sp)   at (50,-67)  {Match-Grouped Split (161 / 34 / 35) + Stabilized IPW};
+    \node[block]     (a)    at (21,-92)  {Baseline:\\XGB No-Cover};
+    \node[key block] (b)    at (74,-92)  {IPW 4-Outcome Decomp.\\+ GATv2Conv + DR/R-Learner};
+    \node[block]     (cmp)  at (50,-116) {Match-Block Bootstrap, AIPW Policy \& 4-Tourn.\ LOTO};
+    \node[block]     (out)  at (50,-137) {Pitch Decision Maps \& EB-Shrunk Player DDQ};
+    % arrows
+    \draw[flow] (in) -- (dec);
+    \foreach \p in {p1,p2,p3,pn} \draw[flow] (dec.south) -- ++(0,-4.5) -| (\p.north);
+    \foreach \p in {p1,p2,p3,pn} \draw[line] (\p.south) -- ++(0,-4.5) -| (50,-59);
+    \draw[flow] (50,-57) -- (sp.north);
+    \draw[flow] (sp.south) -- ++(0,-4.5) -| (a.north);
+    \draw[flow] (sp.south) -- ++(0,-4.5) -| (b.north);
+    \draw[flow] (a.south) |- (cmp.west);
+    \draw[flow] (b.south) |- (cmp.east);
+    \draw[flow] (cmp) -- (out);
+  \end{tikzpicture}
+  \caption{End-to-end leak-free pipeline. Teal block highlights our multi-player counterfactual modeling suite.}
+\end{figure}
+
+\section{Preliminary Results}
+Every model is evaluated strictly on the same 35 unseen test matches (9,056 rows) using IPW-balanced propensity weights (mean $|\mathrm{SMD}|$: $0.1265 \rightarrow 0.0349$).
+
+\begin{table}
+  \caption{Held-out test comparison on $\Delta\mathrm{EPV}_{6\mathrm{s}}$ (35 unseen matches).}
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    Model & RMSE & $R^2$ & Pearson $r$ \\
+    \midrule
+    Trivial Mean Baseline & 0.04166 & 0.0005 & 0.0277 \\
+    XGB No-Cover (30 cols) & 0.04137 & 0.0142 & 0.1221 \\
+    \texttt{GATv2Conv}-MSE (CUDA) & 0.04118 & 0.0232 & 0.1528 \\
+    Val-Weighted Ensemble & 0.04103 & 0.0306 & 0.1922 \\
+    \textbf{4-Outcome Decomposed} & \textbf{0.04085} & \textbf{0.0390} & \textbf{0.2013} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}
+  \begin{barpanels}[0.20]{No-Cover,XGB Full,4-Outcome}
+    \barpanel{Euro 2020}{higher better}{0.103,0.132,0.158}
+    \barpanel{WC 2022}{higher better}{0.102,0.117,0.164}
+    \barpanel{WWC 2023}{higher better}{0.121,0.142,0.147}
+    \barpanel{Euro 2024}{higher better}{0.114,0.150,0.157}
+  \end{barpanels}
+  \caption{Zero-leakage 4-tournament LOTO Pearson $r$ (fresh 3-tournament xT refitted per fold): 4-Outcome Decomposed beats No-Cover on 4/4 unseen tournaments (+20.7\% to +60.3\% lift).}
+\end{figure}
+
+\end{pcolumn}
+
+% ------------------------ COLUMN 4 ------------------------------------
+\begin{pcolumn}
+
+\section{Analysis}
+\subsection{What is working}
+\begin{itemize}
+  \item \textbf{360 cover beats 1v1:} Full-context ensemble significantly outperforms No-Cover ($p=0.0020$, 1,000-resample match bootstrap) and lifts LOTO $r$ by +20.7\% to +60.3\% across all 4 tournaments.
+  \item \textbf{Causal balance \& policy value:} IPW cuts mean $|\mathrm{SMD}|$ from $0.1265 \rightarrow 0.0349$; our calibrated \texttt{Val-P80} policy reduces AIPW threat by \textbf{42.5\%} vs.\ observed defenders ($+0.00173$ vs.\ $+0.00301$) and holds up to tipping point $\delta^* = 0.00599$ (14.4\% SD).
+  \item \textbf{Tactical validity:} Recommended Commit rate scales monotonically with goal-side cover (0 cover 16.6\% $<$ 1 cover 18.5\% $<$ 2+ cover 22.5\%).
+\end{itemize}
+
+\subsection{What is not working yet}
+\begin{itemize}
+  \item \textbf{Unobserved kinematics:} Extrapolating to unconstrained \texttt{Always Commit} yields wide AIPW uncertainty ($[-0.00254, +0.00290]$) because static 360 frames miss 25\,Hz closing speed and heavy touches.
+  \item \textbf{Stochastic tail variance:} Single-event $R^2$ (3.9\%) is inherently bounded by rare high-xG shots and penalties; \texttt{4-Outcome} EB-DDQ rankings correlate only moderately ($\rho = 0.31$--$0.54$) with direct GBDTs.
+\end{itemize}
+
+\textbf{Status:} Full leak-free v2 pipeline, 4-tournament LOTO, causal stress tests, and 6 publication figures are complete and audited.
+
+\section{Future Work}
+\begin{table}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Problem now & Improvement we will make \\
+    \midrule
+    Missing 25\,Hz velocity / heavy touches & Validate kinematic gap on public SkillCorner (10\,fps) \& IDSSE Bundesliga (25\,Hz) tracking \\
+    Proxy Commit/Hold labels & Complete manual video audit on our exported 30-clip stratified sample \\
+    Static single-frame graphs & Extend \texttt{GATv2Conv} to multi-frame ($t \rightarrow t+1$) temporal cover reaction graphs \\
+    Small per-player tournament samples & Expand to full-season league 360 feeds for tighter EB-DDQ CIs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Manual video verification of the 30-clip audit sample comes first, quantifying exact label precision before extending to 25\,Hz tracking.
+
+\section{References}
+\begin{thebibliography}{9}
+  \bibitem{vaep} T.~Decroos, L.~Bransen, J.~Van~Haaren, and J.~Davis, ``Actions speak louder than goals: Valuing player actions in soccer,'' in \textit{Proc.\ ACM SIGKDD}, 2019, pp.~1851--1861.
+  \bibitem{defcon} S.~Kim et al., ``DEFCON: Quantifying 1v1 defensive decision-making in football,'' in \textit{MIT Sloan Sports Analytics Conf.}, 2026.
+  \bibitem{umemoto} R.~Umemoto and K.~Fujii, ``Evaluating off-ball defensive pressing with StatsBomb 360 freeze-frames,'' in \textit{StatsBomb Conf.}, 2023.
+  \bibitem{backfour} A.~Author et al., ``Back-four spatial indicators for defensive line coordination in football,'' \textit{J.\ Sports Analytics}, 2025.
+\end{thebibliography}
+
+\end{pcolumn}
+
+\end{postercolumns}
+\end{document}

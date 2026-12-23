@@ -16,12 +16,9 @@ This project addresses that open-data gap across **63,515 outfield pressure enga
 ## Repository Structure
 ```text
 cse490d-commit-or-contain/
-├── AGENTS.md                         # Anti-leakage, reproducibility, and audit rules
 ├── README.md                         # Project showcase & reproduction guide
 ├── requirements.txt                  # Exact pinned Python package versions
 ├── .gitignore                        # Excludes data/raw/, *.parquet, *.pt, models/*, LaTeX aux
-├── .agents/skills/                   # Domain skills (data, modeling, viz, auditing)
-├── audits/                           # Session 0–9 verbatim audit logs
 ├── poster/                           # Official BRACU CSE490D 48x24in LaTeX poster & Overleaf ZIP
 │   ├── poster.tex
 │   ├── researchposter.cls

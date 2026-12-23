@@ -15,3 +15,11 @@ catboost_info/
 *.out
 *.bbl
 *.blg
+
+# Local development/agent artifacts (kept on disk, excluded from submission repo)
+AGENTS.md
+.agents/
+audits/
+poster/figures/goals_by_distance.pdf
+poster/figures/sample_plots.py
+poster/figures/shot_map.pdf
